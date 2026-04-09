@@ -1,0 +1,832 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1380 980" width="1380" height="980"
+     font-family="'Courier New', monospace" font-size="11">
+  <defs>
+    <marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#aaa"/>
+    </marker>
+    <marker id="arr_b" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#44aaff"/>
+    </marker>
+    <marker id="arr_y" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#ffcc00"/>
+    </marker>
+    <marker id="arr_g" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#44dd88"/>
+    </marker>
+  </defs>
+
+  <!-- ═══ background ══════════════════════════════════════════════════════════════ -->
+  <rect width="1380" height="980" fill="#111118" rx="10"/>
+
+  <!-- ═══ title ═══════════════════════════════════════════════════════════════════ -->
+  <text x="690" y="28" text-anchor="middle" fill="#e0e0ff" font-size="15" font-weight="bold">
+    nRF52840 Pro Micro → MCP23017 × 2 → IDC 26-pin + OLED + Lock LEDs + WS2812B
+  </text>
+  <text x="690" y="46" text-anchor="middle" fill="#666" font-size="10">
+    Das Keyboard 3.0 Ultimate  ·  CSI-104-DAS Mother PCB Ver 4.0  ·  I²C SDA=P0.17  SCL=P0.20  ·  WS2812B DIN=P0.06 (SPI3 MOSI)
+  </text>
+
+  <!-- ═══════════════════════════════════════════════════════════════════ -->
+  <!--  LEGEND                                                            -->
+  <!-- ═══════════════════════════════════════════════════════════════════ -->
+  <rect x="1060" y="870" width="305" height="98" rx="5" fill="#16161e" stroke="#333" stroke-width="1"/>
+  <text x="1212" y="886" text-anchor="middle" fill="#999" font-size="10" font-weight="bold">Legend</text>
+  <line x1="1070" y1="897" x2="1102" y2="897" stroke="#44aaff" stroke-width="2"/>
+  <text x="1108" y="901" fill="#ccc" font-size="10">I²C bus (SDA / SCL)</text>
+  <line x1="1070" y1="912" x2="1102" y2="912" stroke="#44dd88" stroke-width="2"/>
+  <text x="1108" y="916" fill="#ccc" font-size="10">Column GPIO (col-gpios)</text>
+  <line x1="1070" y1="927" x2="1102" y2="927" stroke="#ffcc00" stroke-width="2"/>
+  <text x="1108" y="931" fill="#ccc" font-size="10">Row GPIO (row-gpios, 10 kΩ pull-dn)</text>
+  <line x1="1070" y1="942" x2="1102" y2="942" stroke="#ff8844" stroke-width="2"/>
+  <text x="1108" y="946" fill="#ccc" font-size="10">LED / RGB signal</text>
+  <line x1="1070" y1="957" x2="1102" y2="957" stroke="#555" stroke-width="1.5" stroke-dasharray="5,3"/>
+  <text x="1108" y="961" fill="#888" font-size="10">GND / power</text>
+
+  <!-- ═══════════════════════════════════════════════════════════════════ -->
+  <!--                                                                    -->
+  <!--   nRF52840 Pro Micro  (center-left)                               -->
+  <!--                                                                    -->
+  <!--  Left column:  B−  006  008  GND  GND  017  020  022  024  100    -->
+  <!--                011  104  906 (13 rows)                            -->
+  <!--  Right column: B+  RAW  GND  RST  VCC  031  029  002  115  113   -->
+  <!--                111  010  009 (13 rows)                            -->
+  <!-- ═══════════════════════════════════════════════════════════════════ -->
+  <!-- Board body -->
+  <rect x="280" y="60" width="230" height="620" rx="10" fill="#101820" stroke="#7755cc" stroke-width="2.5"/>
+  <text x="395" y="82" text-anchor="middle" fill="#cc99ff" font-size="13" font-weight="bold">Pro Micro nRF52840 v2</text>
+  <text x="395" y="96" text-anchor="middle" fill="#cc99ff" font-size="10">Probots  ·  nice!nano v2 compatible</text>
+
+  <!-- USB-C symbol at top of board -->
+  <rect x="363" y="104" width="64" height="22" rx="5" fill="#1a1a1a" stroke="#555" stroke-width="1.5"/>
+  <text x="395" y="119" text-anchor="middle" fill="#555" font-size="9">USB-C</text>
+
+  <!-- ── Left-side pins (exit left at x=280) ──────────────────────────── -->
+  <!-- Row spacing: start y=148, Δy=44 -->
+  <!-- Pin labels inside board, stubs exit left -->
+
+  <!-- Row 1: B- (battery -) -->
+  <text x="340" y="154" text-anchor="end" fill="#666" font-size="10">B−</text>
+  <line x1="280" y1="151" x2="256" y2="151" stroke="#555" stroke-width="1.5" stroke-dasharray="4,3"/>
+
+  <!-- Row 2: 006 = P0.06 = D1 = SPI3 MOSI → WS2812B DIN -->
+  <text x="340" y="198" text-anchor="end" fill="#ff8844" font-size="10" font-weight="bold">006 P0.06</text>
+  <line x1="280" y1="195" x2="256" y2="195" stroke="#ff8844" stroke-width="2"/>
+  <text x="252" y="199" text-anchor="end" fill="#ff8844" font-size="9">SPI3 MOSI</text>
+
+  <!-- Row 3: 008 = P0.08 = D0 -->
+  <text x="340" y="242" text-anchor="end" fill="#555" font-size="10">008 P0.08</text>
+  <line x1="280" y1="239" x2="256" y2="239" stroke="#555" stroke-width="1.5" stroke-dasharray="4,3"/>
+
+  <!-- Row 4: GND -->
+  <text x="340" y="286" text-anchor="end" fill="#666" font-size="10">GND</text>
+  <line x1="280" y1="283" x2="256" y2="283" stroke="#555" stroke-width="1.5" stroke-dasharray="4,3"/>
+
+  <!-- Row 5: GND -->
+  <text x="340" y="330" text-anchor="end" fill="#666" font-size="10">GND</text>
+  <line x1="280" y1="327" x2="256" y2="327" stroke="#555" stroke-width="1.5" stroke-dasharray="4,3"/>
+
+  <!-- Row 6: 017 = P0.17 = SDA *** I2C *** -->
+  <text x="340" y="374" text-anchor="end" fill="#44aaff" font-size="10" font-weight="bold">017 P0.17</text>
+  <line x1="280" y1="371" x2="256" y2="371" stroke="#44aaff" stroke-width="2.5"/>
+  <text x="252" y="375" text-anchor="end" fill="#44aaff" font-size="9">SDA</text>
+
+  <!-- Row 7: 020 = P0.20 = SCL *** I2C *** -->
+  <text x="340" y="418" text-anchor="end" fill="#44aaff" font-size="10" font-weight="bold">020 P0.20</text>
+  <line x1="280" y1="415" x2="256" y2="415" stroke="#44aaff" stroke-width="2.5"/>
+  <text x="252" y="419" text-anchor="end" fill="#44aaff" font-size="9">SCL</text>
+
+  <!-- Row 8: 022 = P0.22 = D4 — now free (lock LEDs moved to MCP23017 #0) -->
+  <text x="340" y="462" text-anchor="end" fill="#555" font-size="10">022 P0.22</text>
+  <line x1="280" y1="459" x2="256" y2="459" stroke="#555" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <text x="252" y="463" text-anchor="end" fill="#444" font-size="9">(free)</text>
+
+  <!-- Row 9: 024 = P0.24 = D5 — now free (lock LEDs moved to MCP23017 #0) -->
+  <text x="340" y="506" text-anchor="end" fill="#555" font-size="10">024 P0.24</text>
+  <line x1="280" y1="503" x2="256" y2="503" stroke="#555" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <text x="252" y="507" text-anchor="end" fill="#444" font-size="9">(free)</text>
+
+  <!-- Row 10: 100 = P1.00 = D6 — now free (lock LEDs moved to MCP23017 #0) -->
+  <text x="340" y="550" text-anchor="end" fill="#555" font-size="10">100 P1.00</text>
+  <line x1="280" y1="547" x2="256" y2="547" stroke="#555" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <text x="252" y="551" text-anchor="end" fill="#444" font-size="9">(free)</text>
+
+  <!-- Row 11: 011 = P0.11 = D7 -->
+  <text x="340" y="594" text-anchor="end" fill="#555" font-size="10">011 P0.11</text>
+  <line x1="280" y1="591" x2="256" y2="591" stroke="#555" stroke-width="1.5" stroke-dasharray="4,3"/>
+
+  <!-- Row 12: 104 = P1.04 = D8 -->
+  <text x="340" y="638" text-anchor="end" fill="#555" font-size="10">104 P1.04</text>
+  <line x1="280" y1="635" x2="256" y2="635" stroke="#555" stroke-width="1.5" stroke-dasharray="4,3"/>
+
+  <!-- Row 13: 906 = test pad / GND reference -->
+  <text x="340" y="682" text-anchor="end" fill="#444" font-size="10">906 (test)</text>
+
+  <!-- ── Right-side pins (exit right at x=510) ────────────────────────── -->
+  <!-- Row 1: B+ (battery +) -->
+  <text x="450" y="154" fill="#888" font-size="10">B+</text>
+  <line x1="510" y1="151" x2="534" y2="151" stroke="#555" stroke-width="1.5" stroke-dasharray="4,3"/>
+
+  <!-- Row 2: RAW (VBUS) -->
+  <text x="450" y="198" fill="#888" font-size="10">RAW</text>
+  <line x1="510" y1="195" x2="534" y2="195" stroke="#ff4444" stroke-width="1.5" stroke-dasharray="4,3"/>
+
+  <!-- Row 3: GND -->
+  <text x="450" y="242" fill="#666" font-size="10">GND</text>
+  <line x1="510" y1="239" x2="534" y2="239" stroke="#555" stroke-width="1.5" stroke-dasharray="4,3"/>
+
+  <!-- Row 4: RST -->
+  <text x="450" y="286" fill="#555" font-size="10">RST</text>
+
+  <!-- Row 5: VCC (3.3 V) -->
+  <text x="450" y="330" fill="#ffcc44" font-size="10">VCC 3.3 V</text>
+  <line x1="510" y1="327" x2="534" y2="327" stroke="#ffcc44" stroke-width="2"/>
+  <text x="538" y="331" fill="#888" font-size="9">→ MCP pull-ups</text>
+
+  <!-- Row 6: 031 = P0.31 = D21/A3 -->
+  <text x="450" y="374" fill="#555" font-size="10">031 P0.31</text>
+  <line x1="510" y1="371" x2="534" y2="371" stroke="#555" stroke-width="1.5" stroke-dasharray="4,3"/>
+
+  <!-- Row 7: 029 = P0.29 = D20/A2 -->
+  <text x="450" y="418" fill="#555" font-size="10">029 P0.29</text>
+  <line x1="510" y1="415" x2="534" y2="415" stroke="#555" stroke-width="1.5" stroke-dasharray="4,3"/>
+
+  <!-- Row 8: 002 = P0.02 = D19/A1 -->
+  <text x="450" y="462" fill="#555" font-size="10">002 P0.02</text>
+  <line x1="510" y1="459" x2="534" y2="459" stroke="#555" stroke-width="1.5" stroke-dasharray="4,3"/>
+
+  <!-- Row 9: 115 = P1.15 = D18/A0 -->
+  <text x="450" y="506" fill="#555" font-size="10">115 P1.15</text>
+  <line x1="510" y1="503" x2="534" y2="503" stroke="#555" stroke-width="1.5" stroke-dasharray="4,3"/>
+
+  <!-- Row 10: 113 = P1.13 = D15 -->
+  <text x="450" y="550" fill="#555" font-size="10">113 P1.13</text>
+  <line x1="510" y1="547" x2="534" y2="547" stroke="#555" stroke-width="1.5" stroke-dasharray="4,3"/>
+
+  <!-- Row 11: 111 = P1.11 = D14 -->
+  <text x="450" y="594" fill="#555" font-size="10">111 P1.11</text>
+  <line x1="510" y1="591" x2="534" y2="591" stroke="#555" stroke-width="1.5" stroke-dasharray="4,3"/>
+
+  <!-- Row 12: 010 = P0.10 = D16 -->
+  <text x="450" y="638" fill="#555" font-size="10">010 P0.10</text>
+  <line x1="510" y1="635" x2="534" y2="635" stroke="#555" stroke-width="1.5" stroke-dasharray="4,3"/>
+
+  <!-- Row 13: 009 = P0.09 = D10/A10 -->
+  <text x="450" y="682" fill="#555" font-size="10">009 P0.09</text>
+  <line x1="510" y1="679" x2="534" y2="679" stroke="#555" stroke-width="1.5" stroke-dasharray="4,3"/>
+
+  <!-- I²C bus labels on board interior -->
+  <line x1="350" y1="371" x2="440" y2="371" stroke="#44aaff" stroke-width="1" stroke-dasharray="3,2"/>
+  <line x1="350" y1="415" x2="440" y2="415" stroke="#44aaff" stroke-width="1" stroke-dasharray="3,2"/>
+  <text x="395" y="395" text-anchor="middle" fill="#224466" font-size="9">I²C0</text>
+  <text x="395" y="407" text-anchor="middle" fill="#224466" font-size="9">pro_micro_i2c</text>
+
+  <!-- ═══════════════════════════════════════════════════════════════════ -->
+  <!--   I²C bus backbone  (SDA at y=371, SCL at y=415)                  -->
+  <!--   Run from nRF52840 right across to both MCP23017s                -->
+  <!-- ═══════════════════════════════════════════════════════════════════ -->
+
+  <!-- SDA: P0.17 exits left at (280,371), turns left to the I²C bus backbone at x=140 -->
+  <polyline points="280,371 140,371" fill="none" stroke="#44aaff" stroke-width="2.5"/>
+  <!-- SCL: P0.20 exits left at (280,415), turns left to x=140 -->
+  <polyline points="280,415 140,415" fill="none" stroke="#44aaff" stroke-width="2.5"/>
+
+  <!-- Vertical backbone SDA from y=371 down past MCP0 (y~380) and MCP1 (y~540) -->
+  <line x1="140" y1="280" x2="140" y2="700" stroke="#44aaff" stroke-width="2.5"/>
+  <!-- SCL backbone -->
+  <line x1="120" y1="280" x2="120" y2="700" stroke="#44aaff" stroke-width="2.5" stroke-dasharray="9,4"/>
+
+  <!-- junction dots on SDA backbone -->
+  <circle cx="140" cy="371" r="4" fill="#44aaff"/>
+  <circle cx="140" cy="415" r="4" fill="#44aaff"/>
+
+  <!-- SDA: also extend right to OLED and MAX17048 (rightward) -->
+  <!-- OLED I²C stub will branch from (510, 371) area — shown later -->
+  <polyline points="280,371 510,371" fill="none" stroke="#44aaff" stroke-width="2.5"/>
+  <polyline points="280,415 510,415" fill="none" stroke="#44aaff" stroke-width="2.5"/>
+  <!-- Right-side I²C backbone -->
+  <line x1="510" y1="300" x2="510" y2="460" stroke="#44aaff" stroke-width="2.5"/>
+  <line x1="530" y1="300" x2="530" y2="460" stroke="#44aaff" stroke-width="2.5" stroke-dasharray="9,4"/>
+  <circle cx="510" cy="371" r="4" fill="#44aaff"/>
+  <circle cx="510" cy="415" r="4" fill="#44aaff"/>
+
+  <!-- ═══════════════════════════════════════════════════════════════════ -->
+  <!--   MCP23017 #0  (I2C address 0x20)                                 -->
+  <!--   GPA0-GPA7 = C0-C7  (IDC pins: 8,7,6,9,1,3,10,2)               -->
+  <!--   GPB0-GPB1 = C16,C17 (IDC pins: 20,23)                          -->
+  <!--   GPB2=NumLk  GPB3=CapsLk  GPB4=ScrlLk  GPB5-7=unused             -->
+  <!-- ═══════════════════════════════════════════════════════════════════ -->
+  <rect x="16" y="300" width="88" height="380" rx="6" fill="#0a1a0a" stroke="#44cc44" stroke-width="2"/>
+  <text x="60" y="317" text-anchor="middle" fill="#88ff88" font-size="11" font-weight="bold">MCP23017</text>
+  <text x="60" y="330" text-anchor="middle" fill="#88ff88" font-size="10">#0  0x20</text>
+
+  <!-- Left pins (exit left x=16): SDA, SCL, GND, A0-A2, RESET -->
+  <!-- SDA pin -->
+  <text x="22" y="352" fill="#44aaff" font-size="9">SDA</text>
+  <line x1="16" y1="349" x2="0" y2="349" stroke="#44aaff" stroke-width="2"/>
+  <!-- SCL pin -->
+  <text x="22" y="367" fill="#44aaff" font-size="9">SCL</text>
+  <line x1="16" y1="364" x2="0" y2="364" stroke="#44aaff" stroke-width="2" stroke-dasharray="6,3"/>
+  <!-- VDD -->
+  <text x="22" y="381" fill="#ffcc44" font-size="9">VDD</text>
+  <line x1="16" y1="378" x2="0" y2="378" stroke="#ffcc44" stroke-width="1.5" stroke-dasharray="3,2"/>
+  <!-- VSS/GND -->
+  <text x="22" y="395" fill="#555" font-size="9">VSS</text>
+  <!-- A0 A1 A2 address (tie to GND for 0x20) -->
+  <text x="22" y="408" fill="#446" font-size="9">A0=GND</text>
+  <text x="22" y="420" fill="#446" font-size="9">A1=GND</text>
+  <text x="22" y="432" fill="#446" font-size="9">A2=GND</text>
+  <!-- RESET -->
+  <text x="22" y="444" fill="#665" font-size="9">~RST=VDD</text>
+
+  <!-- Right pins (exit right x=104): GPA0–GPA7, GPB0–GPB1 -->
+  <!-- GPA0 = C0 → IDC 8 -->
+  <text x="98" y="352" text-anchor="end" fill="#44dd88" font-size="9">GPA0 C0</text>
+  <line x1="104" y1="349" x2="128" y2="349" stroke="#44dd88" stroke-width="2"/>
+  <!-- GPA1 = C1 → IDC 7 -->
+  <text x="98" y="366" text-anchor="end" fill="#44dd88" font-size="9">GPA1 C1</text>
+  <line x1="104" y1="363" x2="128" y2="363" stroke="#44dd88" stroke-width="2"/>
+  <!-- GPA2 = C2 → IDC 6 -->
+  <text x="98" y="380" text-anchor="end" fill="#44dd88" font-size="9">GPA2 C2</text>
+  <line x1="104" y1="377" x2="128" y2="377" stroke="#44dd88" stroke-width="2"/>
+  <!-- GPA3 = C3 → IDC 9 -->
+  <text x="98" y="394" text-anchor="end" fill="#44dd88" font-size="9">GPA3 C3</text>
+  <line x1="104" y1="391" x2="128" y2="391" stroke="#44dd88" stroke-width="2"/>
+  <!-- GPA4 = C4 → IDC 1 -->
+  <text x="98" y="408" text-anchor="end" fill="#44dd88" font-size="9">GPA4 C4</text>
+  <line x1="104" y1="405" x2="128" y2="405" stroke="#44dd88" stroke-width="2"/>
+  <!-- GPA5 = C5 → IDC 3 -->
+  <text x="98" y="422" text-anchor="end" fill="#44dd88" font-size="9">GPA5 C5</text>
+  <line x1="104" y1="419" x2="128" y2="419" stroke="#44dd88" stroke-width="2"/>
+  <!-- GPA6 = C6 → IDC 10 -->
+  <text x="98" y="436" text-anchor="end" fill="#44dd88" font-size="9">GPA6 C6</text>
+  <line x1="104" y1="433" x2="128" y2="433" stroke="#44dd88" stroke-width="2"/>
+  <!-- GPA7 = C7 → IDC 2 -->
+  <text x="98" y="450" text-anchor="end" fill="#44dd88" font-size="9">GPA7 C7</text>
+  <line x1="104" y1="447" x2="128" y2="447" stroke="#44dd88" stroke-width="2"/>
+  <!-- GPB0 = C16 → IDC 20 -->
+  <text x="98" y="470" text-anchor="end" fill="#44dd88" font-size="9">GPB0 C16</text>
+  <line x1="104" y1="467" x2="128" y2="467" stroke="#44dd88" stroke-width="2"/>
+  <!-- GPB1 = C17 → IDC 23 -->
+  <text x="98" y="484" text-anchor="end" fill="#44dd88" font-size="9">GPB1 C17</text>
+  <line x1="104" y1="481" x2="128" y2="481" stroke="#44dd88" stroke-width="2"/>
+  <!-- GPB2=NumLk LED, GPB3=CapsLk LED, GPB4=ScrlLk LED, GPB5-7 n/c -->
+  <text x="98" y="500" text-anchor="end" fill="#ff8844" font-size="9">GPB2 NumLk</text>
+  <line x1="104" y1="497" x2="135" y2="497" stroke="#ff8844" stroke-width="1.5"/>
+  <text x="98" y="512" text-anchor="end" fill="#ff8844" font-size="9">GPB3 CapsLk</text>
+  <line x1="104" y1="509" x2="140" y2="509" stroke="#ff8844" stroke-width="1.5"/>
+  <text x="98" y="524" text-anchor="end" fill="#ff8844" font-size="9">GPB4 ScrlLk</text>
+  <line x1="104" y1="521" x2="145" y2="521" stroke="#ff8844" stroke-width="1.5"/>
+  <text x="98" y="536" text-anchor="end" fill="#333" font-size="9">GPB5–7 n/c</text>
+  <!-- Route MCP0 GPB2/3/4 down to lock LED boxes at y~852 -->
+  <line x1="135" y1="497" x2="135" y2="852" stroke="#ff8844" stroke-width="1.5"/>
+  <line x1="135" y1="852" x2="86" y2="852" stroke="#ff8844" stroke-width="1.5"/>
+  <line x1="140" y1="509" x2="140" y2="860" stroke="#ff8844" stroke-width="1.5"/>
+  <line x1="140" y1="860" x2="156" y2="860" stroke="#ff8844" stroke-width="1.5"/>
+  <line x1="145" y1="521" x2="145" y2="868" stroke="#ff8844" stroke-width="1.5"/>
+  <line x1="145" y1="868" x2="226" y2="868" stroke="#ff8844" stroke-width="1.5"/>
+
+  <!-- Connect MCP23017 #0 SDA/SCL to backbone -->
+  <line x1="0" y1="349" x2="-16" y2="349" stroke="#44aaff" stroke-width="2"/>
+  <line x1="-16" y1="349" x2="-16" y2="371" stroke="#44aaff" stroke-width="2"/>
+  <line x1="-16" y1="371" x2="140" y2="371" stroke="#44aaff" stroke-width="2"/>
+  <!-- but backbone is at x=140, and MCP is at x=16 left edge -->
+  <!-- The backbone runs at x=140 (left of the nRF module). -->
+  <!-- MCP0 SDA exits left at x=16; route: (0,349)→(−16,349)→(−16,371)→(140,371) No, that goes off-screen. -->
+  <!-- Better: The backbone at x=140 connects horizontally right to nRF SDA at (280,371). -->
+  <!-- For MCP0 (x_right=104), the right-side I²C pins connect via backbone on LEFT,  -->
+  <!-- but MCP is also connected from left side. Route from MCP0 left SDA pin: -->
+  <!-- SDA: (16,349) → (6,349) → (6,390) → (16,390) [uses internal wire on left side] -->
+  <!-- Actually, cleaner diagram: the backbone is the internal "I²C bus" line I draw. -->
+  <!-- MCP0 SDA,SCL connect UP to backbone: draw short stubs from MCP0 left to backbone x=6 then up to y=280 and tie to the spine -->
+
+  <!-- I²C backbone connection: short blobs from MCP0 up to a local tie point -->
+  <!-- Since MCP0 is below the backbone, let me route SDA from its left pin up to the backbone. -->
+  <!-- MCP0 is at y=300..680. Left side x=16. SDA at y=349 exits to x=6. -->
+  <!-- Backbone for MCP0 local: draw a short wire (6,349) up to (6,282) then right to (140,282) — above MCP0 -->
+  <!-- Then (140,282) connects down the main vertical backbone at (140,280..700) -->
+  <!-- This makes it neat. Let me do it: -->
+  <!-- Erase the earlier -16 route: the SVG will just show the final result. -->
+
+  <!-- Actually I added wires to x=0 and x=-16 above, which will go off-canvas. -->
+  <!-- Let me just route MCP0 SDA through the top of MCP0: -->
+  <!-- MCP0 SDA internal label is at pin (16,349). -->
+  <!-- Route: right to x=128 [the column going to IDC], then up and left? No, confusing. -->
+  <!-- Best clean solution: draw a dedicated I²C sub-bus column to the LEFT of MCP0 at x=10. -->
+  <!-- MCP0 SDA (16,349) → left to (10,349) → up to (10,260) → right to (140,260) ties to backbone (140,280). -->
+  <!-- SCL (16,364) → left to (10,364) → joins at (10,349) junction. -->
+
+  <!-- Draw I²C sub-routing for MCP0 (left side wires to local bus column x=10) -->
+  <!-- overwrite earlier lines with correct ones: -->
+  <polyline points="16,349 10,349 10,260 140,260" fill="none" stroke="#44aaff" stroke-width="2"/>
+  <polyline points="16,364 10,364" fill="none" stroke="#44aaff" stroke-width="2" stroke-dasharray="6,3"/>
+  <!-- connect SCL to x=10 column -->
+  <circle cx="10" cy="349" r="3" fill="#44aaff"/>
+  <!-- connect x=10 top to backbone at (140,260) then down to (140,280) -->
+  <line x1="140" y1="260" x2="140" y2="280" stroke="#44aaff" stroke-width="2"/>
+  <circle cx="140" cy="280" r="3" fill="#44aaff"/>
+  <!-- SCL sub-bus: use x=8 -->
+  <polyline points="16,364 8,364 8,255 120,255" fill="none" stroke="#44aaff" stroke-width="2" stroke-dasharray="6,3"/>
+  <line x1="120" y1="255" x2="120" y2="280" stroke="#44aaff" stroke-width="2" stroke-dasharray="6,3"/>
+  <circle cx="120" cy="280" r="3" fill="#44aaff"/>
+
+  <!-- VDD 3.3 V for MCP0: from nRF52840 VCC (right side), drawn separately at the bottom -->
+
+  <!-- ═══════════════════════════════════════════════════════════════════ -->
+  <!--   MCP23017 #1  (I2C address 0x21)                                 -->
+  <!--   GPA0-GPA7 = C8-C15 (IDC pins: 5,4,14,15,25,24,13,26)          -->
+  <!--   GPB0-GPB7 = R0-R7  (IDC pins: 11,12,16,17,18,19,21,22)        -->
+  <!-- ═══════════════════════════════════════════════════════════════════ -->
+  <rect x="16" y="520" width="88" height="340" rx="6" fill="#0a1a0a" stroke="#44cc44" stroke-width="2"/>
+  <text x="60" y="537" text-anchor="middle" fill="#88ff88" font-size="11" font-weight="bold">MCP23017</text>
+  <text x="60" y="550" text-anchor="middle" fill="#88ff88" font-size="10">#1  0x21</text>
+
+  <!-- Left pins -->
+  <text x="22" y="572" fill="#44aaff" font-size="9">SDA</text>
+  <line x1="16" y1="569" x2="8" y2="569" stroke="#44aaff" stroke-width="2"/>
+  <text x="22" y="585" fill="#44aaff" font-size="9">SCL</text>
+  <line x1="16" y1="582" x2="8" y2="582" stroke="#44aaff" stroke-width="2" stroke-dasharray="6,3"/>
+  <text x="22" y="598" fill="#ffcc44" font-size="9">VDD</text>
+  <text x="22" y="611" fill="#555" font-size="9">VSS</text>
+  <!-- A0=High, A1=GND, A2=GND for 0x21 (A0 tied to VDD) -->
+  <text x="22" y="624" fill="#446" font-size="9">A0=VDD</text>
+  <text x="22" y="636" fill="#446" font-size="9">A1=GND</text>
+  <text x="22" y="648" fill="#446" font-size="9">A2=GND</text>
+  <text x="22" y="660" fill="#665" font-size="9">~RST=VDD</text>
+
+  <!-- Connect MCP1 SDA to backbone -->
+  <polyline points="8,569 8,415" fill="none" stroke="#44aaff" stroke-width="2"/>
+  <circle cx="8" cy="569" r="3" fill="#44aaff"/>
+  <circle cx="8" cy="415" r="3" fill="#44aaff"/>
+  <!-- SCL -->
+  <polyline points="8,582 8,425 120,425" fill="none" stroke="#44aaff" stroke-width="2" stroke-dasharray="6,3"/>
+  <!-- tie to SCL backbone at x=120 -->
+  <circle cx="120" cy="415" r="3" fill="#44aaff"/>
+  <line x1="8" y1="415" x2="140" y2="415" stroke="#44aaff" stroke-width="2"/>
+
+  <!-- Right pins: GPA0–7 = C8–C15, GPB0–7 = R0–R7 -->
+  <!-- GPA0 = C8 → IDC 5 -->
+  <text x="98" y="572" text-anchor="end" fill="#44dd88" font-size="9">GPA0 C8</text>
+  <line x1="104" y1="569" x2="128" y2="569" stroke="#44dd88" stroke-width="2"/>
+  <!-- GPA1 = C9 → IDC 4 -->
+  <text x="98" y="584" text-anchor="end" fill="#44dd88" font-size="9">GPA1 C9</text>
+  <line x1="104" y1="581" x2="128" y2="581" stroke="#44dd88" stroke-width="2"/>
+  <!-- GPA2 = C10 → IDC 14 -->
+  <text x="98" y="596" text-anchor="end" fill="#44dd88" font-size="9">GPA2 C10</text>
+  <line x1="104" y1="593" x2="128" y2="593" stroke="#44dd88" stroke-width="2"/>
+  <!-- GPA3 = C11 → IDC 15 -->
+  <text x="98" y="608" text-anchor="end" fill="#44dd88" font-size="9">GPA3 C11</text>
+  <line x1="104" y1="605" x2="128" y2="605" stroke="#44dd88" stroke-width="2"/>
+  <!-- GPA4 = C12 → IDC 25 -->
+  <text x="98" y="620" text-anchor="end" fill="#44dd88" font-size="9">GPA4 C12</text>
+  <line x1="104" y1="617" x2="128" y2="617" stroke="#44dd88" stroke-width="2"/>
+  <!-- GPA5 = C13 → IDC 24 -->
+  <text x="98" y="632" text-anchor="end" fill="#44dd88" font-size="9">GPA5 C13</text>
+  <line x1="104" y1="629" x2="128" y2="629" stroke="#44dd88" stroke-width="2"/>
+  <!-- GPA6 = C14 → IDC 13 -->
+  <text x="98" y="644" text-anchor="end" fill="#44dd88" font-size="9">GPA6 C14</text>
+  <line x1="104" y1="641" x2="128" y2="641" stroke="#44dd88" stroke-width="2"/>
+  <!-- GPA7 = C15 → IDC 26 -->
+  <text x="98" y="656" text-anchor="end" fill="#44dd88" font-size="9">GPA7 C15</text>
+  <line x1="104" y1="653" x2="128" y2="653" stroke="#44dd88" stroke-width="2"/>
+  <!-- GPB0 = R0 → IDC 11 -->
+  <text x="98" y="672" text-anchor="end" fill="#ffcc00" font-size="9">GPB0 R0</text>
+  <line x1="104" y1="669" x2="128" y2="669" stroke="#ffcc00" stroke-width="2.5"/>
+  <!-- GPB1 = R1 → IDC 12 -->
+  <text x="98" y="686" text-anchor="end" fill="#ffcc00" font-size="9">GPB1 R1</text>
+  <line x1="104" y1="683" x2="128" y2="683" stroke="#ffcc00" stroke-width="2.5"/>
+  <!-- GPB2 = R2 → IDC 16 -->
+  <text x="98" y="700" text-anchor="end" fill="#ffcc00" font-size="9">GPB2 R2</text>
+  <line x1="104" y1="697" x2="128" y2="697" stroke="#ffcc00" stroke-width="2.5"/>
+  <!-- GPB3 = R3 → IDC 17 -->
+  <text x="98" y="714" text-anchor="end" fill="#ffcc00" font-size="9">GPB3 R3</text>
+  <line x1="104" y1="711" x2="128" y2="711" stroke="#ffcc00" stroke-width="2.5"/>
+  <!-- GPB4 = R4 → IDC 18 -->
+  <text x="98" y="728" text-anchor="end" fill="#ffcc00" font-size="9">GPB4 R4</text>
+  <line x1="104" y1="725" x2="128" y2="725" stroke="#ffcc00" stroke-width="2.5"/>
+  <!-- GPB5 = R5 → IDC 19 -->
+  <text x="98" y="742" text-anchor="end" fill="#ffcc00" font-size="9">GPB5 R5</text>
+  <line x1="104" y1="739" x2="128" y2="739" stroke="#ffcc00" stroke-width="2.5"/>
+  <!-- GPB6 = R6 → IDC 21 -->
+  <text x="98" y="756" text-anchor="end" fill="#ffcc00" font-size="9">GPB6 R6</text>
+  <line x1="104" y1="753" x2="128" y2="753" stroke="#ffcc00" stroke-width="2.5"/>
+  <!-- GPB7 = R7 → IDC 22 -->
+  <text x="98" y="770" text-anchor="end" fill="#ffcc00" font-size="9">GPB7 R7</text>
+  <line x1="104" y1="767" x2="128" y2="767" stroke="#ffcc00" stroke-width="2.5"/>
+
+  <!-- ═══════════════════════════════════════════════════════════════════ -->
+  <!--   IDC 26-pin connector  (2×13 right-angle, pin 1 = red stripe)   -->
+  <!--   Pins shown as two rows, odd (top) and even (bottom)             -->
+  <!--   Odd:  1  3  5  7  9  11  13  15  17  19  21  23  25            -->
+  <!--   Even: 2  4  6  8  10 12  14  16  18  20  22  24  26            -->
+  <!-- ═══════════════════════════════════════════════════════════════════ -->
+
+  <!-- IDC connector body -->
+  <rect x="680" y="290" width="360" height="480" rx="8" fill="#0e1218" stroke="#5566aa" stroke-width="2"/>
+  <text x="860" y="310" text-anchor="middle" fill="#8899cc" font-size="12" font-weight="bold">IDC 26-pin Connector  (2×13, 2.54 mm)</text>
+  <text x="860" y="325" text-anchor="middle" fill="#445566" font-size="10">Pin 1 = red stripe side  ·  Odd=top row  Even=bottom row</text>
+
+  <!-- IDC pins: ODD row (col signals 1..13 odd) -->
+  <!-- pin 1 / C4, pin 3 / C5, pin 5 / C8, pin 7 / C1, pin 9 / C3
+       pin 11/ R0, pin 13/ C14, pin 15/ C11, pin 17/ R3, pin 19/ R5
+       pin 21/ R6, pin 23/ C17, pin 25/ C12 -->
+
+  <!-- Layout: each pin is a small labeled box. Two groups at y=345 (odd) and y=500 (even). -->
+  <!-- Odd row pins y=340; Even row pins y=500 -->
+
+  <!-- I'll draw each IDC pin as a labeled rectangle in two columns LEFT (signal→pin) and RIGHT (pin→IDC group) -->
+
+  <!-- ── column layout for IDC pins ──────────────────────────────── -->
+  <!-- Left side (wires enter from x=680): C-signals from MCP0 arrive here -->
+  <!-- Right side: row-signals from MCP1 + remaining cols -->
+
+  <!-- Instead of a 2-column layout, draw 26 individual pin slots vertically,
+       listing both the physical pin number and connected net. -->
+
+  <!-- Header columns -->
+  <text x="700" y="344" fill="#556677" font-size="9" font-weight="bold">Pin #</text>
+  <text x="730" y="344" fill="#556677" font-size="9" font-weight="bold">Net / Signal</text>
+  <text x="830" y="344" fill="#556677" font-size="9" font-weight="bold">  ||</text>
+  <text x="860" y="344" fill="#556677" font-size="9" font-weight="bold">Pin #</text>
+  <text x="890" y="344" fill="#556677" font-size="9" font-weight="bold">Net / Signal</text>
+
+  <!-- Divider line -->
+  <line x1="690" y1="348" x2="1030" y2="348" stroke="#334" stroke-width="1"/>
+  <line x1="845" y1="348" x2="845" y2="760" stroke="#334" stroke-width="1"/>
+
+  <!-- ── LEFT COLUMN: Odd pins 1,3,5,7,9,11,13,15,17,19,21,23,25 ── -->
+  <!-- Y positions: 358 + (n * 30) for n=0..12 -->
+
+  <!-- Pin 1 — C4 — col (MCP0 GPA4) -->
+  <circle cx="700" cy="360" r="5" fill="#44dd88" stroke="#225533" stroke-width="1"/>
+  <text x="710" y="364" fill="#44dd88" font-size="10" font-weight="bold">1</text>
+  <text x="726" y="364" fill="#44dd88" font-size="10">C4  ← MCP0.GPA4</text>
+
+  <!-- Pin 3 — C5 — col (MCP0 GPA5) -->
+  <circle cx="700" cy="390" r="5" fill="#44dd88" stroke="#225533" stroke-width="1"/>
+  <text x="710" y="394" fill="#44dd88" font-size="10">3</text>
+  <text x="726" y="394" fill="#44dd88" font-size="10">C5  ← MCP0.GPA5</text>
+
+  <!-- Pin 5 — C8 — col (MCP1 GPA0) -->
+  <circle cx="700" cy="420" r="5" fill="#44dd88" stroke="#225533" stroke-width="1"/>
+  <text x="710" y="424" fill="#44dd88" font-size="10">5</text>
+  <text x="726" y="424" fill="#44dd88" font-size="10">C8  ← MCP1.GPA0</text>
+
+  <!-- Pin 7 — C1 — col (MCP0 GPA1) -->
+  <circle cx="700" cy="450" r="5" fill="#44dd88" stroke="#225533" stroke-width="1"/>
+  <text x="710" y="454" fill="#44dd88" font-size="10">7</text>
+  <text x="726" y="454" fill="#44dd88" font-size="10">C1  ← MCP0.GPA1</text>
+
+  <!-- Pin 9 — C3 — col (MCP0 GPA3) -->
+  <circle cx="700" cy="480" r="5" fill="#44dd88" stroke="#225533" stroke-width="1"/>
+  <text x="710" y="484" fill="#44dd88" font-size="10">9</text>
+  <text x="726" y="484" fill="#44dd88" font-size="10">C3  ← MCP0.GPA3</text>
+
+  <!-- Pin 11 — R0 — row (MCP1 GPB0) -->
+  <circle cx="700" cy="510" r="5" fill="#ffcc00" stroke="#664400" stroke-width="1"/>
+  <text x="710" y="514" fill="#ffcc00" font-size="10">11</text>
+  <text x="726" y="514" fill="#ffcc00" font-size="10">R0  ← MCP1.GPB0</text>
+  <text x="726" y="526" fill="#553300" font-size="8">10 kΩ pull-down to GND</text>
+
+  <!-- Pin 13 — C14 — col (MCP1 GPA6) -->
+  <circle cx="700" cy="540" r="5" fill="#44dd88" stroke="#225533" stroke-width="1"/>
+  <text x="710" y="544" fill="#44dd88" font-size="10">13</text>
+  <text x="726" y="544" fill="#44dd88" font-size="10">C14 ← MCP1.GPA6</text>
+
+  <!-- Pin 15 — C11 — col (MCP1 GPA3) -->
+  <circle cx="700" cy="570" r="5" fill="#44dd88" stroke="#225533" stroke-width="1"/>
+  <text x="710" y="574" fill="#44dd88" font-size="10">15</text>
+  <text x="726" y="574" fill="#44dd88" font-size="10">C11 ← MCP1.GPA3</text>
+
+  <!-- Pin 17 — R3 — row (MCP1 GPB3) -->
+  <circle cx="700" cy="600" r="5" fill="#ffcc00" stroke="#664400" stroke-width="1"/>
+  <text x="710" y="604" fill="#ffcc00" font-size="10">17</text>
+  <text x="726" y="604" fill="#ffcc00" font-size="10">R3  ← MCP1.GPB3</text>
+  <text x="726" y="616" fill="#553300" font-size="8">10 kΩ pull-down to GND</text>
+
+  <!-- Pin 19 — R5 — row (MCP1 GPB5) -->
+  <circle cx="700" cy="630" r="5" fill="#ffcc00" stroke="#664400" stroke-width="1"/>
+  <text x="710" y="634" fill="#ffcc00" font-size="10">19</text>
+  <text x="726" y="634" fill="#ffcc00" font-size="10">R5  ← MCP1.GPB5</text>
+  <text x="726" y="646" fill="#553300" font-size="8">10 kΩ pull-down to GND</text>
+
+  <!-- Pin 21 — R6 — row (MCP1 GPB6) -->
+  <circle cx="700" cy="660" r="5" fill="#ffcc00" stroke="#664400" stroke-width="1"/>
+  <text x="710" y="664" fill="#ffcc00" font-size="10">21</text>
+  <text x="726" y="664" fill="#ffcc00" font-size="10">R6  ← MCP1.GPB6</text>
+  <text x="726" y="676" fill="#553300" font-size="8">10 kΩ pull-down to GND</text>
+
+  <!-- Pin 23 — C17 — col (MCP0 GPB1) -->
+  <circle cx="700" cy="690" r="5" fill="#44dd88" stroke="#225533" stroke-width="1"/>
+  <text x="710" y="694" fill="#44dd88" font-size="10">23</text>
+  <text x="726" y="694" fill="#44dd88" font-size="10">C17 ← MCP0.GPB1</text>
+
+  <!-- Pin 25 — C12 — col (MCP1 GPA4) -->
+  <circle cx="700" cy="720" r="5" fill="#44dd88" stroke="#225533" stroke-width="1"/>
+  <text x="710" y="724" fill="#44dd88" font-size="10">25</text>
+  <text x="726" y="724" fill="#44dd88" font-size="10">C12 ← MCP1.GPA4</text>
+
+  <!-- ── RIGHT COLUMN: Even pins 2,4,6,8,10,12,14,16,18,20,22,24,26 ── -->
+  <!-- Pin 2 — C7 — col (MCP0 GPA7) -->
+  <circle cx="855" cy="360" r="5" fill="#44dd88" stroke="#225533" stroke-width="1"/>
+  <text x="865" y="364" fill="#44dd88" font-size="10" font-weight="bold">2</text>
+  <text x="881" y="364" fill="#44dd88" font-size="10">C7  ← MCP0.GPA7</text>
+
+  <!-- Pin 4 — C9 — col (MCP1 GPA1) -->
+  <circle cx="855" cy="390" r="5" fill="#44dd88" stroke="#225533" stroke-width="1"/>
+  <text x="865" y="394" fill="#44dd88" font-size="10">4</text>
+  <text x="881" y="394" fill="#44dd88" font-size="10">C9  ← MCP1.GPA1</text>
+
+  <!-- Pin 6 — C2 — col (MCP0 GPA2) -->
+  <circle cx="855" cy="420" r="5" fill="#44dd88" stroke="#225533" stroke-width="1"/>
+  <text x="865" y="424" fill="#44dd88" font-size="10">6</text>
+  <text x="881" y="424" fill="#44dd88" font-size="10">C2  ← MCP0.GPA2</text>
+
+  <!-- Pin 8 — C0 — col (MCP0 GPA0) -->
+  <circle cx="855" cy="450" r="5" fill="#44dd88" stroke="#225533" stroke-width="1"/>
+  <text x="865" y="454" fill="#44dd88" font-size="10">8</text>
+  <text x="881" y="454" fill="#44dd88" font-size="10">C0  ← MCP0.GPA0</text>
+
+  <!-- Pin 10 — C6 — col (MCP0 GPA6) -->
+  <circle cx="855" cy="480" r="5" fill="#44dd88" stroke="#225533" stroke-width="1"/>
+  <text x="865" y="484" fill="#44dd88" font-size="10">10</text>
+  <text x="881" y="484" fill="#44dd88" font-size="10">C6  ← MCP0.GPA6</text>
+
+  <!-- Pin 12 — R1 — row (MCP1 GPB1) -->
+  <circle cx="855" cy="510" r="5" fill="#ffcc00" stroke="#664400" stroke-width="1"/>
+  <text x="865" y="514" fill="#ffcc00" font-size="10">12</text>
+  <text x="881" y="514" fill="#ffcc00" font-size="10">R1  ← MCP1.GPB1</text>
+  <text x="881" y="526" fill="#553300" font-size="8">10 kΩ pull-down to GND</text>
+
+  <!-- Pin 14 — C10 — col (MCP1 GPA2) -->
+  <circle cx="855" cy="540" r="5" fill="#44dd88" stroke="#225533" stroke-width="1"/>
+  <text x="865" y="544" fill="#44dd88" font-size="10">14</text>
+  <text x="881" y="544" fill="#44dd88" font-size="10">C10 ← MCP1.GPA2</text>
+
+  <!-- Pin 16 — R2 — row (MCP1 GPB2) -->
+  <circle cx="855" cy="570" r="5" fill="#ffcc00" stroke="#664400" stroke-width="1"/>
+  <text x="865" y="574" fill="#ffcc00" font-size="10">16</text>
+  <text x="881" y="574" fill="#ffcc00" font-size="10">R2  ← MCP1.GPB2</text>
+  <text x="881" y="586" fill="#553300" font-size="8">10 kΩ pull-down to GND</text>
+
+  <!-- Pin 18 — R4 — row (MCP1 GPB4) -->
+  <circle cx="855" cy="600" r="5" fill="#ffcc00" stroke="#664400" stroke-width="1"/>
+  <text x="865" y="604" fill="#ffcc00" font-size="10">18</text>
+  <text x="881" y="604" fill="#ffcc00" font-size="10">R4  ← MCP1.GPB4</text>
+  <text x="881" y="616" fill="#553300" font-size="8">10 kΩ pull-down to GND</text>
+
+  <!-- Pin 20 — C16 — col (MCP0 GPB0) -->
+  <circle cx="855" cy="630" r="5" fill="#44dd88" stroke="#225533" stroke-width="1"/>
+  <text x="865" y="634" fill="#44dd88" font-size="10">20</text>
+  <text x="881" y="634" fill="#44dd88" font-size="10">C16 ← MCP0.GPB0</text>
+
+  <!-- Pin 22 — R7 — row (MCP1 GPB7) -->
+  <circle cx="855" cy="660" r="5" fill="#ffcc00" stroke="#664400" stroke-width="1"/>
+  <text x="865" y="664" fill="#ffcc00" font-size="10">22</text>
+  <text x="881" y="664" fill="#ffcc00" font-size="10">R7  ← MCP1.GPB7</text>
+  <text x="881" y="676" fill="#553300" font-size="8">10 kΩ pull-down to GND</text>
+
+  <!-- Pin 24 — C13 — col (MCP1 GPA5) -->
+  <circle cx="855" cy="690" r="5" fill="#44dd88" stroke="#225533" stroke-width="1"/>
+  <text x="865" y="694" fill="#44dd88" font-size="10">24</text>
+  <text x="881" y="694" fill="#44dd88" font-size="10">C13 ← MCP1.GPA5</text>
+
+  <!-- Pin 26 — C15 — col (MCP1 GPA7) -->
+  <circle cx="855" cy="720" r="5" fill="#44dd88" stroke="#225533" stroke-width="1"/>
+  <text x="865" y="724" fill="#44dd88" font-size="10">26</text>
+  <text x="881" y="724" fill="#44dd88" font-size="10">C15 ← MCP1.GPA7</text>
+
+  <!-- IDC GND / VCC note at bottom -->
+  <text x="860" y="752" text-anchor="middle" fill="#445566" font-size="9">No dedicated GND/VCC pins on IDC — all pins are signal lines.</text>
+  <text x="860" y="764" text-anchor="middle" fill="#445566" font-size="9">GND returns via perfboard common plane.</text>
+
+  <!-- ═══════════════════════════════════════════════════════════════════ -->
+  <!--  Bus wire: MCP stubs → IDC connector                               -->
+  <!--  Route all col/row stubs (x=128) rightward through a bus           -->
+  <!--  column at x=180, then right to IDC at x=680                     -->
+  <!-- ═══════════════════════════════════════════════════════════════════ -->
+
+  <!-- MCP0 col-gpio stubs (x=128, various y) connect right to IDC -->
+  <!-- Bus route: short horizontal stubs to x=180, then a label block, then to IDC left edge at x=680 -->
+  <!-- Col bus at y=349..481 range (MCP0 GPA) + y=467,481 (MCP0 GPB) -->
+  <!-- Row bus at y=669..767 range (MCP1 GPB) -->
+
+  <!-- I'll draw the bus as a bracketed annotation block in the middle of the diagram, x=200–660 -->
+
+  <!-- Bus gathering rect -->
+  <rect x="148" y="330" width="520" height="430" rx="4" fill="none" stroke="#1e2e1e" stroke-width="1" stroke-dasharray="8,4"/>
+  <text x="408" y="346" text-anchor="middle" fill="#1e3e1e" font-size="9">signal routing bus · MCP23017 → IDC 26-pin</text>
+
+  <!-- ── Col-wire routing (green wires from MCP stubs to IDC) ── -->
+  <!-- Each wire: MCP right stub at x=128 → horizontal right to IDC left x=680 -->
+  <!-- MCP0 GPA0 (C0) y=349 → IDC pin 8 right-col y=450 -->
+  <polyline points="128,349 158,349 158,450 680,450" fill="none" stroke="#44dd88" stroke-width="1.5"/>
+  <!-- MCP0 GPA1 (C1) y=363 → IDC pin 7 left-col y=450 -->
+  <polyline points="128,363 162,363 162,450 680,450" fill="none" stroke="#44dd88" stroke-width="1.5"/>
+  <!-- avoid overlap — stagger -->
+
+  <!-- Rather than drawing every individual crossing wire (which would be very messy),
+       draw a neat bus bar from x=145 to x=670, and annotate which signals go where.
+       The individual MCP stubs connect to the bus bar with short stubs. -->
+
+  <!-- Col bus bar (thicker green, x=145 to x=670, at y=765 — below all the MCP IC bodies) -->
+  <!-- Actually draw TWO bus bars: one for COL signals (y=800) and one for ROW signals (y=820) -->
+  <!-- And just show the stubs going down from MCP IC right pins to the bus bar,
+       then the bus bar going right to IDC. -->
+
+  <!-- COL bus bar -->
+  <line x1="148" y1="800" x2="670" y2="800" stroke="#44dd88" stroke-width="3"/>
+  <text x="408" y="812" text-anchor="middle" fill="#226633" font-size="9">COL bus (C0–C17)  →  IDC pins 1,2,3,5,6,7,8,9,10,13,14,15,20,23,24,25,26  (MCP0+MCP1 GPA/GPB0-1)</text>
+
+  <!-- ROW bus bar -->
+  <line x1="148" y1="830" x2="670" y2="830" stroke="#ffcc00" stroke-width="3"/>
+  <text x="408" y="842" text-anchor="middle" fill="#664400" font-size="9">ROW bus (R0–R7)  →  IDC pins 11,12,16,17,18,19,21,22  (MCP1 GPB0–GPB7, 10 kΩ pull-down each)</text>
+
+  <!-- Stubs from MCP0 right pins down to col bus at y=800 -->
+  <!-- MCP0 GPA rows at y=349..481; GPB at y=467,481 -->
+  <!-- I'll draw a single downward bus dropout at x=132 from MCP0 and MCP1 to bus bars -->
+  <line x1="132" y1="349" x2="132" y2="800" stroke="#44dd88" stroke-width="1.5"/>
+  <circle cx="132" cy="349" r="2.5" fill="#44dd88"/>
+  <circle cx="132" cy="363" r="2.5" fill="#44dd88"/>
+  <circle cx="132" cy="377" r="2.5" fill="#44dd88"/>
+  <circle cx="132" cy="391" r="2.5" fill="#44dd88"/>
+  <circle cx="132" cy="405" r="2.5" fill="#44dd88"/>
+  <circle cx="132" cy="419" r="2.5" fill="#44dd88"/>
+  <circle cx="132" cy="433" r="2.5" fill="#44dd88"/>
+  <circle cx="132" cy="447" r="2.5" fill="#44dd88"/>
+  <circle cx="132" cy="467" r="2.5" fill="#44dd88"/>
+  <circle cx="132" cy="481" r="2.5" fill="#44dd88"/>
+  <!-- connect stubs to x=132 bus line -->
+  <line x1="128" y1="349" x2="132" y2="349" stroke="#44dd88" stroke-width="1.5"/>
+  <line x1="128" y1="363" x2="132" y2="363" stroke="#44dd88" stroke-width="1.5"/>
+  <line x1="128" y1="377" x2="132" y2="377" stroke="#44dd88" stroke-width="1.5"/>
+  <line x1="128" y1="391" x2="132" y2="391" stroke="#44dd88" stroke-width="1.5"/>
+  <line x1="128" y1="405" x2="132" y2="405" stroke="#44dd88" stroke-width="1.5"/>
+  <line x1="128" y1="419" x2="132" y2="419" stroke="#44dd88" stroke-width="1.5"/>
+  <line x1="128" y1="433" x2="132" y2="433" stroke="#44dd88" stroke-width="1.5"/>
+  <line x1="128" y1="447" x2="132" y2="447" stroke="#44dd88" stroke-width="1.5"/>
+  <line x1="128" y1="467" x2="132" y2="467" stroke="#44dd88" stroke-width="1.5"/>
+  <line x1="128" y1="481" x2="132" y2="481" stroke="#44dd88" stroke-width="1.5"/>
+
+  <!-- Stubs from MCP1 col outputs (GPA only) down to col bus -->
+  <line x1="134" y1="569" x2="134" y2="800" stroke="#44dd88" stroke-width="1.5"/>
+  <line x1="128" y1="569" x2="134" y2="569" stroke="#44dd88" stroke-width="1.5"/>
+  <line x1="128" y1="581" x2="134" y2="581" stroke="#44dd88" stroke-width="1.5"/>
+  <line x1="128" y1="593" x2="134" y2="593" stroke="#44dd88" stroke-width="1.5"/>
+  <line x1="128" y1="605" x2="134" y2="605" stroke="#44dd88" stroke-width="1.5"/>
+  <line x1="128" y1="617" x2="134" y2="617" stroke="#44dd88" stroke-width="1.5"/>
+  <line x1="128" y1="629" x2="134" y2="629" stroke="#44dd88" stroke-width="1.5"/>
+  <line x1="128" y1="641" x2="134" y2="641" stroke="#44dd88" stroke-width="1.5"/>
+  <line x1="128" y1="653" x2="134" y2="653" stroke="#44dd88" stroke-width="1.5"/>
+  <circle cx="134" cy="569" r="2.5" fill="#44dd88"/>
+  <circle cx="134" cy="581" r="2.5" fill="#44dd88"/>
+  <circle cx="134" cy="593" r="2.5" fill="#44dd88"/>
+  <circle cx="134" cy="605" r="2.5" fill="#44dd88"/>
+  <circle cx="134" cy="617" r="2.5" fill="#44dd88"/>
+  <circle cx="134" cy="629" r="2.5" fill="#44dd88"/>
+  <circle cx="134" cy="641" r="2.5" fill="#44dd88"/>
+  <circle cx="134" cy="653" r="2.5" fill="#44dd88"/>
+
+  <!-- Stubs from MCP1 GPB (R0-R7) row outputs down to ROW bus at y=830 -->
+  <line x1="136" y1="669" x2="136" y2="830" stroke="#ffcc00" stroke-width="2"/>
+  <line x1="128" y1="669" x2="136" y2="669" stroke="#ffcc00" stroke-width="2"/>
+  <line x1="128" y1="683" x2="136" y2="683" stroke="#ffcc00" stroke-width="2"/>
+  <line x1="128" y1="697" x2="136" y2="697" stroke="#ffcc00" stroke-width="2"/>
+  <line x1="128" y1="711" x2="136" y2="711" stroke="#ffcc00" stroke-width="2"/>
+  <line x1="128" y1="725" x2="136" y2="725" stroke="#ffcc00" stroke-width="2"/>
+  <line x1="128" y1="739" x2="136" y2="739" stroke="#ffcc00" stroke-width="2"/>
+  <line x1="128" y1="753" x2="136" y2="753" stroke="#ffcc00" stroke-width="2"/>
+  <line x1="128" y1="767" x2="136" y2="767" stroke="#ffcc00" stroke-width="2"/>
+  <circle cx="136" cy="669" r="2.5" fill="#ffcc00"/>
+  <circle cx="136" cy="683" r="2.5" fill="#ffcc00"/>
+  <circle cx="136" cy="697" r="2.5" fill="#ffcc00"/>
+  <circle cx="136" cy="711" r="2.5" fill="#ffcc00"/>
+  <circle cx="136" cy="725" r="2.5" fill="#ffcc00"/>
+  <circle cx="136" cy="739" r="2.5" fill="#ffcc00"/>
+  <circle cx="136" cy="753" r="2.5" fill="#ffcc00"/>
+  <circle cx="136" cy="767" r="2.5" fill="#ffcc00"/>
+
+  <!-- Col bus → IDC left edge -->
+  <line x1="670" y1="800" x2="680" y2="800" stroke="#44dd88" stroke-width="2"/>
+  <line x1="670" y1="800" x2="670" y2="540" stroke="#44dd88" stroke-width="1.5" stroke-dasharray="6,3"/>
+  <text x="672" y="552" fill="#226633" font-size="8">col</text>
+  <text x="672" y="562" fill="#226633" font-size="8">bus</text>
+
+  <!-- Row bus → IDC left edge -->
+  <line x1="660" y1="830" x2="680" y2="830" stroke="#ffcc00" stroke-width="2"/>
+  <line x1="660" y1="830" x2="660" y2="700" stroke="#ffcc00" stroke-width="1.5" stroke-dasharray="6,3"/>
+  <text x="662" y="712" fill="#664400" font-size="8">row</text>
+  <text x="662" y="722" fill="#664400" font-size="8">bus</text>
+
+  <!-- ═══════════════════════════════════════════════════════════════════ -->
+  <!--   SSD1306 OLED  (I²C 0x3C)                                        -->
+  <!-- ═══════════════════════════════════════════════════════════════════ -->
+  <rect x="556" y="68" width="102" height="140" rx="6" fill="#08101e" stroke="#4466cc" stroke-width="2"/>
+  <text x="607" y="86" text-anchor="middle" fill="#8899ff" font-size="11" font-weight="bold">SSD1306</text>
+  <text x="607" y="100" text-anchor="middle" fill="#8899ff" font-size="10">OLED 128×32</text>
+  <text x="607" y="113" text-anchor="middle" fill="#334" font-size="9">I²C  0x3C</text>
+  <text x="607" y="125" text-anchor="middle" fill="#334" font-size="9">DFRobot 0.91"</text>
+
+  <!-- OLED pins at bottom: GND VCC SDA SCL -->
+  <text x="562" y="180" fill="#555" font-size="9">GND</text>
+  <line x1="568" y1="184" x2="568" y2="208" stroke="#555" stroke-width="1.5" stroke-dasharray="4,3"/>
+
+  <text x="578" y="180" fill="#ffcc44" font-size="9">VCC</text>
+  <line x1="584" y1="184" x2="584" y2="208" stroke="#ffcc44" stroke-width="1.5"/>
+
+  <text x="597" y="180" fill="#44aaff" font-size="9">SDA</text>
+  <line x1="603" y1="184" x2="603" y2="208" stroke="#44aaff" stroke-width="2"/>
+
+  <text x="618" y="180" fill="#44aaff" font-size="9">SCL</text>
+  <line x1="624" y1="184" x2="624" y2="208" stroke="#44aaff" stroke-width="2" stroke-dasharray="6,3"/>
+
+  <!-- SDA from OLED bottom → connect to right I²C backbone at x=510, y=371 -->
+  <polyline points="603,208 603,230 510,230 510,300" fill="none" stroke="#44aaff" stroke-width="2"/>
+  <!-- SCL -->
+  <polyline points="624,208 624,240 530,240 530,300" fill="none" stroke="#44aaff" stroke-width="2" stroke-dasharray="6,3"/>
+  <!-- junction on backbone -->
+  <circle cx="510" cy="300" r="3" fill="#44aaff"/>
+  <circle cx="530" cy="300" r="3" fill="#44aaff"/>
+
+  <!-- VCC for OLED from nRF52840 VCC rail at (534,327) → up → (584,208) -->
+  <polyline points="534,327 540,327 540,208 584,208" fill="none" stroke="#ffcc44" stroke-width="1.5"/>
+
+  <!-- ═══════════════════════════════════════════════════════════════════ -->
+  <!--   WS2812B 1-pixel RGB LED (battery status)                         -->
+  <!-- ═══════════════════════════════════════════════════════════════════ -->
+  <rect x="56" y="68" width="130" height="148" rx="6" fill="#150810" stroke="#cc4488" stroke-width="2"/>
+  <text x="121" y="86" text-anchor="middle" fill="#ff88cc" font-size="11" font-weight="bold">WS2812B</text>
+  <text x="121" y="100" text-anchor="middle" fill="#ff88cc" font-size="10">1-pixel RGB LED</text>
+  <text x="121" y="113" text-anchor="middle" fill="#442233" font-size="9">Battery status indicator</text>
+  <text x="65" y="127" fill="#553366" font-size="9">Red   = low battery</text>
+  <text x="65" y="140" fill="#553366" font-size="9">Blue  = charging</text>
+  <text x="65" y="153" fill="#553366" font-size="9">Green = fully charged</text>
+
+  <!-- WS2812B pins: VDD 5V, GND, DIN -->
+  <text x="72" y="178" fill="#ffcc44" font-size="9">VDD</text>
+  <line x1="78" y1="182" x2="78" y2="216" stroke="#ffcc44" stroke-width="1.5"/>
+
+  <text x="110" y="178" fill="#ff8844" font-size="9">DIN</text>
+  <line x1="116" y1="182" x2="116" y2="216" stroke="#ff8844" stroke-width="2.5"/>
+
+  <text x="148" y="178" fill="#555" font-size="9">GND</text>
+  <line x1="154" y1="182" x2="154" y2="216" stroke="#555" stroke-width="1.5" stroke-dasharray="4,3"/>
+
+  <!-- DIN wire: WS2812B DIN (x=116, y=216) → up → left → nRF52840 pin 006 (x=280, y=195) -->
+  <!-- Route: (116,216) → (116,230) → (240,230) → (240,195) → (280,195) -->
+  <polyline points="116,216 116,250 240,250 240,195 280,195" fill="none" stroke="#ff8844" stroke-width="2.5"/>
+  <!-- SPI3 MOSI label on wire -->
+  <rect x="162" y="242" width="68" height="14" rx="2" fill="#150810"/>
+  <text x="196" y="253" text-anchor="middle" fill="#cc4466" font-size="9">SPI3 MOSI P0.06</text>
+
+  <!-- ═══════════════════════════════════════════════════════════════════ -->
+  <!--   Lock LED indicators  (3× blue LED module, 470 Ω onboard)        -->
+  <!-- ═══════════════════════════════════════════════════════════════════ -->
+  <rect x="56" y="780" width="200" height="168" rx="6" fill="#140a00" stroke="#ff8844" stroke-width="2"/>
+  <text x="156" y="798" text-anchor="middle" fill="#ffbb66" font-size="11" font-weight="bold">Lock Indicator LEDs</text>
+  <text x="156" y="811" text-anchor="middle" fill="#664400" font-size="9">3× blue LED module  ·  470 Ω onboard</text>
+
+  <!-- Num Lock LED — driven by MCP23017 #0 GPB2 (index 10) -->
+  <rect x="66" y="820" width="40" height="32" rx="3" fill="#100800" stroke="#ff8844" stroke-width="1.5"/>
+  <text x="86" y="833" text-anchor="middle" fill="#ff8844" font-size="8">NumLk</text>
+  <text x="86" y="845" text-anchor="middle" fill="#665533" font-size="7">LED</text>
+  <!-- signal pin arrives from MCP0 GPB2 at (135,852) → (86,852) -->
+  <text x="86" y="882" text-anchor="middle" fill="#ff8844" font-size="8">GPB2</text>
+  <text x="86" y="893" text-anchor="middle" fill="#663300" font-size="7">MCP0 idx 10</text>
+
+  <!-- Caps Lock LED — driven by MCP23017 #0 GPB3 (index 11) -->
+  <rect x="136" y="820" width="40" height="32" rx="3" fill="#100800" stroke="#ff8844" stroke-width="1.5"/>
+  <text x="156" y="833" text-anchor="middle" fill="#ff8844" font-size="8">CapsLk</text>
+  <text x="156" y="845" text-anchor="middle" fill="#665533" font-size="7">LED</text>
+  <!-- signal arrives from MCP0 GPB3 at (140,860) → (156,860) -->
+  <text x="156" y="882" text-anchor="middle" fill="#ff8844" font-size="8">GPB3</text>
+  <text x="156" y="893" text-anchor="middle" fill="#663300" font-size="7">MCP0 idx 11</text>
+
+  <!-- Scroll Lock LED — driven by MCP23017 #0 GPB4 (index 12) -->
+  <rect x="206" y="820" width="40" height="32" rx="3" fill="#100800" stroke="#ff8844" stroke-width="1.5"/>
+  <text x="226" y="833" text-anchor="middle" fill="#ff8844" font-size="8">ScrlLk</text>
+  <text x="226" y="845" text-anchor="middle" fill="#665533" font-size="7">LED</text>
+  <!-- signal arrives from MCP0 GPB4 at (145,868) → (226,868) -->
+  <text x="226" y="882" text-anchor="middle" fill="#ff8844" font-size="8">GPB4</text>
+  <text x="226" y="893" text-anchor="middle" fill="#663300" font-size="7">MCP0 idx 12</text>
+
+  <!-- GND leg of LEDs -->
+  <text x="156" y="916" text-anchor="middle" fill="#666" font-size="8">all LED GND → common GND</text>
+  <text x="156" y="928" text-anchor="middle" fill="#444" font-size="7">(active-high  ·  MCP23017 GPIO sources current through 470 Ω)</text>
+
+  <!-- ═══════════════════════════════════════════════════════════════════ -->
+  <!--   Notes box                                                         -->
+  <!-- ═══════════════════════════════════════════════════════════════════ -->
+  <rect x="680" y="780" width="372" height="170" rx="6" fill="#0e100e" stroke="#333" stroke-width="1"/>
+  <text x="866" y="798" text-anchor="middle" fill="#aaa" font-size="11" font-weight="bold">Wiring Notes</text>
+  <text x="690" y="814" fill="#777" font-size="9">• I²C bus: SDA = P0.17 (pin 017)  SCL = P0.20 (pin 020)  @  400 kHz</text>
+  <text x="690" y="828" fill="#777" font-size="9">• 4.7 kΩ pull-ups on SDA + SCL to 3.3 V (add if OLED module has none)</text>
+  <text x="690" y="842" fill="#777" font-size="9">• MCP23017 #0 (0x20): A0=A1=A2=GND  |  #1 (0x21): A0=VDD, A1=A2=GND</text>
+  <text x="690" y="856" fill="#777" font-size="9">• Row signals (R0–R7) need 10 kΩ pull-down resistors to GND (MCP has none)</text>
+  <text x="690" y="870" fill="#777" font-size="9">• WS2812B DIN driven by SPI3 MOSI  (P0.06 / board label "006")</text>
+  <text x="690" y="884" fill="#777" font-size="9">• Lock LEDs on MCP23017 #0: GPB2=NumLk, GPB3=CapsLk, GPB4=ScrlLk (active-HIGH, 470 Ω onboard)</text>
+  <text x="690" y="898" fill="#777" font-size="9">• ~RESET on both MCP23017: tie to VDD (3.3 V) for normal operation</text>
+  <text x="690" y="912" fill="#777" font-size="9">• OLED VCC = 3.3 V  (nRF52840 VCC rail after onboard LDO)</text>
+  <text x="690" y="926" fill="#777" font-size="9">• IDC pin numbering: odd row top, even row bottom, left → right</text>
+  <text x="690" y="940" fill="#777" font-size="9">• IDC pin 1 = red stripe on ribbon cable</text>
+
+</svg>

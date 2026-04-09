@@ -1,0 +1,216 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 620" width="920" height="620" font-family="monospace, sans-serif" font-size="12">
+
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <!--  Background                                                  -->
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <rect width="920" height="620" fill="#1a1a2e" rx="10"/>
+
+  <!-- Title -->
+  <text x="460" y="30" text-anchor="middle" fill="#e0e0ff" font-size="16" font-weight="bold">USB Hub Wiring — USB Type-C Header → CH334F → Downstream Ports</text>
+  <text x="460" y="50" text-anchor="middle" fill="#888" font-size="11">Das Keyboard 3.0 Ultimate BLE Controller Build</text>
+
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <!--  LEGEND                                                      -->
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <rect x="680" y="540" width="220" height="65" rx="6" fill="#16213e" stroke="#444" stroke-width="1"/>
+  <text x="790" y="556" text-anchor="middle" fill="#aaa" font-size="11">Wire legend</text>
+  <line x1="690" y1="568" x2="720" y2="568" stroke="#ff4444" stroke-width="2.5"/>
+  <text x="726" y="572" fill="#ddd" font-size="11">VBUS / 5 V power</text>
+  <line x1="690" y1="582" x2="720" y2="582" stroke="#44aaff" stroke-width="2.5"/>
+  <text x="726" y="586" fill="#ddd" font-size="11">D+ (USB data +)</text>
+  <line x1="690" y1="596" x2="720" y2="596" stroke="#aaffaa" stroke-width="2.5"/>
+  <text x="726" y="600" fill="#ddd" font-size="11">D− (USB data −)</text>
+
+  <!-- GND rail -->
+  <line x1="10" y1="540" x2="650" y2="540" stroke="#555" stroke-width="1.5" stroke-dasharray="6,4"/>
+  <text x="20" y="536" fill="#777" font-size="11">GND rail (common — all modules share this plane)</text>
+
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <!--  BLOCK 1 — USB Type-C Female Header / Breakout             -->
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <rect x="30" y="70" width="155" height="200" rx="8" fill="#0f3460" stroke="#5588cc" stroke-width="2"/>
+  <text x="107" y="92" text-anchor="middle" fill="#88ccff" font-size="12" font-weight="bold">USB Type-C</text>
+  <text x="107" y="108" text-anchor="middle" fill="#88ccff" font-size="12" font-weight="bold">Female Header</text>
+  <text x="107" y="122" text-anchor="middle" fill="#667" font-size="10">(main external port)</text>
+
+  <!-- Right-side pin stubs -->
+  <!-- VBUS -->
+  <line x1="185" y1="145" x2="210" y2="145" stroke="#ff4444" stroke-width="2.5"/>
+  <text x="178" y="149" text-anchor="end" fill="#ff8888" font-size="11">VBUS</text>
+  <!-- D+ -->
+  <line x1="185" y1="175" x2="210" y2="175" stroke="#44aaff" stroke-width="2.5"/>
+  <text x="178" y="179" text-anchor="end" fill="#88ccff" font-size="11">D+</text>
+  <!-- D- -->
+  <line x1="185" y1="205" x2="210" y2="205" stroke="#aaffaa" stroke-width="2.5"/>
+  <text x="178" y="209" text-anchor="end" fill="#aaffaa" font-size="11">D−</text>
+  <!-- GND -->
+  <line x1="185" y1="235" x2="210" y2="235" stroke="#888" stroke-width="2"/>
+  <text x="178" y="239" text-anchor="end" fill="#aaa" font-size="11">GND</text>
+
+  <!-- Shield / CC note -->
+  <text x="35" y="260" fill="#556" font-size="10">CC1/CC2 → 5.1 kΩ to GND</text>
+  <text x="35" y="273" fill="#556" font-size="10">(cable orientation)</text>
+
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <!--  BLOCK 2 — Adafruit CH334F Mini 2-Port USB Hub Breakout    -->
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <rect x="300" y="60" width="210" height="290" rx="8" fill="#0d2b0d" stroke="#44cc44" stroke-width="2.5"/>
+  <text x="405" y="83" text-anchor="middle" fill="#88ff88" font-size="13" font-weight="bold">Adafruit CH334F</text>
+  <text x="405" y="99" text-anchor="middle" fill="#88ff88" font-size="13" font-weight="bold">USB Hub Breakout</text>
+  <text x="405" y="114" text-anchor="middle" fill="#446" font-size="10">USB 2.0  ·  1 upstream + 2 downstream</text>
+
+  <!-- ── Upstream (left) side labels ── -->
+  <text x="308" y="146" fill="#aaa" font-size="10">UPSTREAM (to host)</text>
+  <!-- VBUS_IN -->
+  <line x1="300" y1="160" x2="275" y2="160" stroke="#ff4444" stroke-width="2.5"/>
+  <text x="306" y="164" fill="#ff8888" font-size="11">VIN</text>
+  <!-- DP_UP -->
+  <line x1="300" y1="185" x2="275" y2="185" stroke="#44aaff" stroke-width="2.5"/>
+  <text x="306" y="189" fill="#88ccff" font-size="11">UDP (D+)</text>
+  <!-- DM_UP -->
+  <line x1="300" y1="210" x2="275" y2="210" stroke="#aaffaa" stroke-width="2.5"/>
+  <text x="306" y="214" fill="#aaffaa" font-size="11">UDM (D−)</text>
+  <!-- GND -->
+  <line x1="300" y1="235" x2="275" y2="235" stroke="#888" stroke-width="2"/>
+  <text x="306" y="239" fill="#aaa" font-size="11">GND</text>
+
+  <!-- ── Downstream port 1 labels ── -->
+  <text x="407" y="264" text-anchor="middle" fill="#aaa" font-size="10" font-style="italic">── downstream port 1 ──</text>
+  <!-- DP1 -->
+  <line x1="510" y1="280" x2="535" y2="280" stroke="#44aaff" stroke-width="2.5"/>
+  <text x="503" y="284" text-anchor="end" fill="#88ccff" font-size="11">DP1 (D+)</text>
+  <!-- DM1 -->
+  <line x1="510" y1="302" x2="535" y2="302" stroke="#aaffaa" stroke-width="2.5"/>
+  <text x="503" y="306" text-anchor="end" fill="#aaffaa" font-size="11">DM1 (D−)</text>
+  <!-- VBUS1 -->
+  <line x1="510" y1="324" x2="535" y2="324" stroke="#ff4444" stroke-width="2.5"/>
+  <text x="503" y="328" text-anchor="end" fill="#ff8888" font-size="11">VBUS1</text>
+
+  <!-- ── Downstream port 2 labels ── -->
+  <text x="407" y="155" text-anchor="middle" fill="#aaa" font-size="10" font-style="italic">── downstream port 2 ──</text>
+  <!-- DP2 -->
+  <line x1="510" y1="170" x2="535" y2="170" stroke="#44aaff" stroke-width="2.5"/>
+  <text x="503" y="174" text-anchor="end" fill="#88ccff" font-size="11">DP2 (D+)</text>
+  <!-- DM2 -->
+  <line x1="510" y1="192" x2="535" y2="192" stroke="#aaffaa" stroke-width="2.5"/>
+  <text x="503" y="196" text-anchor="end" fill="#aaffaa" font-size="11">DM2 (D−)</text>
+  <!-- VBUS2 -->
+  <line x1="510" y1="214" x2="535" y2="214" stroke="#ff4444" stroke-width="2.5"/>
+  <text x="503" y="218" text-anchor="end" fill="#ff8888" font-size="11">VBUS2</text>
+
+  <!-- Internal 12 MHz crystal note -->
+  <text x="375" y="350" text-anchor="middle" fill="#446" font-size="10">12 MHz XTAL — internal</text>
+  <text x="375" y="363" text-anchor="middle" fill="#446" font-size="10">100 nF decoupling on VCC</text>
+
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <!--  Wires — Type-C → CH334F upstream                          -->
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <!-- VBUS: Type-C pin → bus → CH334F VIN; also branches to TP4056 -->
+  <!-- horizontal run to split node at x=245 -->
+  <line x1="210" y1="145" x2="245" y2="145" stroke="#ff4444" stroke-width="2.5"/>
+  <!-- vertical run down to x=245,y=160 then into CH334F -->
+  <line x1="245" y1="145" x2="245" y2="160" stroke="#ff4444" stroke-width="2.5"/>
+  <line x1="245" y1="160" x2="275" y2="160" stroke="#ff4444" stroke-width="2.5"/>
+  <!-- branch down to TP4056 label -->
+  <line x1="245" y1="145" x2="245" y2="130" stroke="#ff4444" stroke-width="2.5" stroke-dasharray="5,3"/>
+  <text x="248" y="122" fill="#ff8888" font-size="10">→ TP4056 VIN pad</text>
+  <!-- junction dot -->
+  <circle cx="245" cy="145" r="4" fill="#ff4444"/>
+
+  <!-- D+: Type-C → CH334F UDP -->
+  <line x1="210" y1="175" x2="275" y2="175" stroke="#44aaff" stroke-width="2.5"/>
+  <!-- label midpoint -->
+  <text x="240" y="170" text-anchor="middle" fill="#4488cc" font-size="10">D+</text>
+
+  <!-- D-: Type-C → CH334F UDM -->
+  <line x1="210" y1="205" x2="275" y2="205" stroke="#aaffaa" stroke-width="2.5"/>
+  <text x="240" y="200" text-anchor="middle" fill="#88cc88" font-size="10">D−</text>
+
+  <!-- GND: Type-C → common -->
+  <line x1="210" y1="235" x2="275" y2="235" stroke="#888" stroke-width="2"/>
+
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <!--  BLOCK 3 — nRF52840 Pro Micro (downstream port 1)          -->
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <rect x="595" y="230" width="180" height="160" rx="8" fill="#2b1a3a" stroke="#aa55ff" stroke-width="2"/>
+  <text x="685" y="252" text-anchor="middle" fill="#cc99ff" font-size="12" font-weight="bold">Pro Micro nRF52840</text>
+  <text x="685" y="267" text-anchor="middle" fill="#cc99ff" font-size="11">(USB HID keyboard)</text>
+  <text x="685" y="283" text-anchor="middle" fill="#556" font-size="10">Probots v2.0</text>
+
+  <!-- left-side pins of nRF52840 -->
+  <line x1="595" y1="305" x2="570" y2="305" stroke="#ff4444" stroke-width="2.5"/>
+  <text x="601" y="309" fill="#ff8888" font-size="11">VCC / VBUS</text>
+  <line x1="595" y1="325" x2="570" y2="325" stroke="#44aaff" stroke-width="2.5"/>
+  <text x="601" y="329" fill="#88ccff" font-size="11">D+ (P0.12)</text>
+  <line x1="595" y1="345" x2="570" y2="345" stroke="#aaffaa" stroke-width="2.5"/>
+  <text x="601" y="349" fill="#aaffaa" font-size="11">D− (P0.11)</text>
+  <line x1="595" y1="365" x2="570" y2="365" stroke="#888" stroke-width="2"/>
+  <text x="601" y="369" fill="#aaa" font-size="11">GND</text>
+
+  <!-- ── Downstream port 1 wires CH334F → nRF52840 ── -->
+  <!-- DP1 wire: CH334F x=535,y=280 → nRF52840 x=570,y=325 -->
+  <!-- route: right from 535 to 560, then up + right to 570 -->
+  <polyline points="535,280 560,280 560,325 570,325" fill="none" stroke="#44aaff" stroke-width="2.5"/>
+  <!-- DM1 wire: CH334F x=535,y=302 → nRF52840 x=570,y=345 -->
+  <polyline points="535,302 558,302 558,345 570,345" fill="none" stroke="#aaffaa" stroke-width="2.5"/>
+  <!-- VBUS1 wire: CH334F x=535,y=324 → nRF52840 x=570,y=305 -->
+  <polyline points="535,324 550,324 550,305 570,305" fill="none" stroke="#ff4444" stroke-width="2.5"/>
+  <!-- GND wire nRF -->
+  <polyline points="570,365 556,365 556,540" fill="none" stroke="#666" stroke-width="1.5" stroke-dasharray="4,3"/>
+
+  <!-- port 1 label on wire -->
+  <rect x="537" y="258" width="30" height="14" rx="3" fill="#1a2a1a"/>
+  <text x="552" y="269" text-anchor="middle" fill="#44aa44" font-size="10" font-weight="bold">DS1</text>
+
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <!--  BLOCK 4a — USB Type-A Female Breakout #1                  -->
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <rect x="595" y="60" width="175" height="140" rx="8" fill="#2a1a0a" stroke="#ffaa44" stroke-width="2"/>
+  <text x="682" y="82" text-anchor="middle" fill="#ffcc88" font-size="12" font-weight="bold">USB Type-A</text>
+  <text x="682" y="97" text-anchor="middle" fill="#ffcc88" font-size="11">Female Breakout #1</text>
+  <text x="682" y="112" text-anchor="middle" fill="#556" font-size="10">SmartElex · downstream port 2</text>
+  <text x="682" y="126" text-anchor="middle" fill="#556" font-size="10">(USB accessory jack)</text>
+
+  <!-- left-side pins of Type-A #1 -->
+  <line x1="595" y1="148" x2="570" y2="148" stroke="#ff4444" stroke-width="2.5"/>
+  <text x="601" y="152" fill="#ff8888" font-size="11">VBUS (pin 1)</text>
+  <line x1="595" y1="165" x2="570" y2="165" stroke="#44aaff" stroke-width="2.5"/>
+  <text x="601" y="169" fill="#88ccff" font-size="11">D+ (pin 3)</text>
+  <line x1="595" y1="182" x2="570" y2="182" stroke="#aaffaa" stroke-width="2.5"/>
+  <text x="601" y="186" fill="#aaffaa" font-size="11">D− (pin 2)</text>
+
+  <!-- ── Downstream port 2 wires CH334F → Type-A #1 ── -->
+  <!-- DP2: CH334F x=535,y=170 → Type-A #1 x=570,y=165 -->
+  <polyline points="535,170 565,170 565,165 570,165" fill="none" stroke="#44aaff" stroke-width="2.5"/>
+  <!-- DM2: CH334F x=535,y=192 → Type-A #1 x=570,y=182 -->
+  <polyline points="535,192 563,192 563,182 570,182" fill="none" stroke="#aaffaa" stroke-width="2.5"/>
+  <!-- VBUS2: CH334F x=535,y=214 → Type-A #1 x=570,y=148 -->
+  <polyline points="535,214 553,214 553,148 570,148" fill="none" stroke="#ff4444" stroke-width="2.5"/>
+
+  <!-- port 2 label on wire -->
+  <rect x="537" y="148" width="30" height="14" rx="3" fill="#2a1a0a"/>
+  <text x="552" y="159" text-anchor="middle" fill="#ffaa44" font-size="10" font-weight="bold">DS2</text>
+
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <!--  BLOCK 5 — Power supply summary                            -->
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <rect x="30" y="420" width="235" height="110" rx="8" fill="#1e1e2e" stroke="#666" stroke-width="1.5"/>
+  <text x="147" y="440" text-anchor="middle" fill="#ccc" font-size="12" font-weight="bold">Power Path Summary</text>
+  <text x="40" y="458" fill="#ff8888" font-size="11">VBUS (5 V from host)</text>
+  <text x="40" y="474" fill="#ddd" font-size="10">  ├─ CH334F VIN   (hub logic + ports)</text>
+  <text x="40" y="489" fill="#ddd" font-size="10">  └─ TP4056 VIN   (LiPo charger)</text>
+  <text x="40" y="507" fill="#aaa" font-size="10">TP4056 OUT+ → nRF52840 VCC</text>
+  <text x="40" y="521" fill="#aaa" font-size="10">                → MAX17048 VBAT</text>
+
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <!--  Notes / callouts                                           -->
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <rect x="300" y="420" width="340" height="110" rx="8" fill="#1e1e2e" stroke="#666" stroke-width="1.5"/>
+  <text x="470" y="440" text-anchor="middle" fill="#ccc" font-size="12" font-weight="bold">Wiring Notes</text>
+  <text x="310" y="458" fill="#aaa" font-size="10">• USB 2.0 data lines — keep traces short and matched</text>
+  <text x="310" y="473" fill="#aaa" font-size="10">• Add 27 Ω series resistors on D+/D− if signal quality poor</text>
+  <text x="310" y="488" fill="#aaa" font-size="10">• CH334F VBUS_OUT limited to 500 mA shared across DS ports</text>
+  <text x="310" y="503" fill="#aaa" font-size="10">• CC1/CC2 pull-downs (5.1 kΩ) set Type-C receptacle mode</text>
+  <text x="310" y="518" fill="#aaa" font-size="10">• CH334F self-powers from upstream VBUS — no ext regulator</text>
+
+</svg>

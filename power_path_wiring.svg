@@ -1,0 +1,285 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 780" width="1120" height="780"
+     font-family="monospace, sans-serif" font-size="12">
+
+  <!-- ─── background ──────────────────────────────────────────── -->
+  <rect width="1120" height="780" fill="#1a1a2e" rx="10"/>
+
+  <!-- ─── title ───────────────────────────────────────────────── -->
+  <text x="560" y="28" text-anchor="middle" fill="#e0e0ff" font-size="15" font-weight="bold">
+    Power Path · TP4056 · Li-Po Battery · MAX17048 (JST inline) · CH334F · nRF52840
+  </text>
+  <text x="560" y="46" text-anchor="middle" fill="#777" font-size="11">
+    MAX17048 LOAD JST ↔ TP4056 B+  ·  MAX17048 BATT JST ↔ LiPo B+  ·  TP4056 OUT+ → nRF52840 VCC
+  </text>
+
+  <!-- ─── GND rail ─────────────────────────────────────────────── -->
+  <line x1="15" y1="682" x2="1100" y2="682" stroke="#505050" stroke-width="1.5" stroke-dasharray="7,5"/>
+  <text x="16" y="697" fill="#606060" font-size="10">GND — common ground plane (all modules tied here)</text>
+
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <!--  LEGEND                                                     -->
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <rect x="852" y="560" width="255" height="115" rx="6" fill="#16213e" stroke="#3a3a5a" stroke-width="1"/>
+  <text x="979" y="577" text-anchor="middle" fill="#aaa" font-size="11" font-weight="bold">Legend</text>
+  <line x1="862" y1="590" x2="894" y2="590" stroke="#ff4444" stroke-width="2.5"/>
+  <text x="900" y="594" fill="#ddd" font-size="11">VBUS — 5 V USB (raw)</text>
+  <line x1="862" y1="607" x2="894" y2="607" stroke="#ff8800" stroke-width="2.5"/>
+  <text x="900" y="611" fill="#ddd" font-size="11">Li-Po / charger B+ path</text>
+  <line x1="862" y1="624" x2="894" y2="624" stroke="#ffcc00" stroke-width="2.5"/>
+  <text x="900" y="628" fill="#ddd" font-size="11">TP4056 protected OUT+</text>
+  <line x1="862" y1="641" x2="894" y2="641" stroke="#44aaff" stroke-width="2.5"/>
+  <text x="900" y="645" fill="#ddd" font-size="11">I²C (SDA / SCL)</text>
+  <line x1="862" y1="658" x2="894" y2="658" stroke="#44ddaa" stroke-width="2.5"/>
+  <text x="900" y="662" fill="#ddd" font-size="11">USB data (D+/D−)</text>
+
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <!--  BLOCK 1 — USB Type-C Female Header                        -->
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <rect x="18" y="82" width="148" height="212" rx="8" fill="#0f3460" stroke="#4477bb" stroke-width="2"/>
+  <text x="92" y="102" text-anchor="middle" fill="#88ccff" font-size="12" font-weight="bold">USB Type-C</text>
+  <text x="92" y="117" text-anchor="middle" fill="#88ccff" font-size="11">Female Header</text>
+  <text x="92" y="132" text-anchor="middle" fill="#3a5a7a" font-size="10">(main connector)</text>
+  <text x="26" y="268" fill="#2a4a6a" font-size="10">CC1/CC2 → 5.1 kΩ to GND</text>
+  <text x="26" y="281" fill="#2a4a6a" font-size="10">(DFP / receptacle mode)</text>
+  <!-- right-side pin stubs -->
+  <text x="158" y="162" text-anchor="end" fill="#ff8888" font-size="11">VBUS</text>
+  <line x1="160" y1="159" x2="180" y2="159" stroke="#ff4444" stroke-width="2.5"/>
+  <circle cx="160" cy="159" r="3" fill="#ff4444"/>
+  <text x="158" y="186" text-anchor="end" fill="#44ddaa" font-size="11">D+</text>
+  <line x1="160" y1="183" x2="180" y2="183" stroke="#44ddaa" stroke-width="2.5"/>
+  <circle cx="160" cy="183" r="3" fill="#44ddaa"/>
+  <text x="158" y="208" text-anchor="end" fill="#44ddaa" font-size="11">D−</text>
+  <line x1="160" y1="205" x2="180" y2="205" stroke="#44ddaa" stroke-width="2.5"/>
+  <circle cx="160" cy="205" r="3" fill="#44ddaa"/>
+  <text x="158" y="232" text-anchor="end" fill="#888" font-size="11">GND</text>
+  <line x1="160" y1="229" x2="180" y2="229" stroke="#606060" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <!-- VBUS junction node -->
+  <line x1="180" y1="159" x2="200" y2="159" stroke="#ff4444" stroke-width="2.5"/>
+  <circle cx="200" cy="159" r="5" fill="#ff4444"/>
+
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <!--  BLOCK 2 — TP4056 Charger + Protection                     -->
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <rect x="232" y="62" width="200" height="268" rx="8" fill="#2a0808" stroke="#cc3333" stroke-width="2.5"/>
+  <text x="332" y="84" text-anchor="middle" fill="#ff9999" font-size="13" font-weight="bold">TP4056</text>
+  <text x="332" y="99" text-anchor="middle" fill="#ff9999" font-size="11">Charger + Protection</text>
+  <text x="332" y="114" text-anchor="middle" fill="#3a2020" font-size="10">onboard Type-C unused</text>
+  <!-- VIN left -->
+  <circle cx="232" cy="148" r="3" fill="#ff4444"/>
+  <line x1="232" y1="148" x2="214" y2="148" stroke="#ff4444" stroke-width="2.5"/>
+  <text x="238" y="152" fill="#ff8888" font-size="11">VIN+</text>
+  <line x1="232" y1="174" x2="216" y2="174" stroke="#606060" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <text x="238" y="178" fill="#888" font-size="11">VIN− GND</text>
+  <text x="240" y="204" fill="#604040" font-size="10">Rprog = 2 kΩ → 500 mA</text>
+  <text x="240" y="218" fill="#604040" font-size="10">OVP · UVP · OCP · RPC</text>
+  <text x="240" y="232" fill="#3a1010" font-size="10">CHRG LED = charging</text>
+  <text x="240" y="246" fill="#3a1010" font-size="10">STDBY LED = full / standby</text>
+  <!-- OUT+ right side (protected output → nRF52840 via slide switch) -->
+  <circle cx="432" cy="120" r="3" fill="#ffcc00"/>
+  <line x1="432" y1="120" x2="454" y2="120" stroke="#ffcc00" stroke-width="2.5"/>
+  <text x="426" y="117" text-anchor="end" fill="#ffee66" font-size="11">OUT+</text>
+  <text x="426" y="130" text-anchor="end" fill="#555" font-size="9">(protected)</text>
+  <!-- BAT+ bottom → MAX17048 LOAD JST -->
+  <text x="276" y="260" text-anchor="middle" fill="#888" font-size="9">── B+ ──</text>
+  <circle cx="276" cy="272" r="3" fill="#ff8800"/>
+  <line x1="276" y1="272" x2="276" y2="330" stroke="#ff8800" stroke-width="2.5"/>
+  <text x="272" y="270" text-anchor="middle" fill="#ffaa44" font-size="11">B+</text>
+  <!-- BAT− bottom → GND direct -->
+  <text x="386" y="260" text-anchor="middle" fill="#888" font-size="9">── B− ──</text>
+  <circle cx="386" cy="272" r="3" fill="#666"/>
+  <line x1="386" y1="272" x2="386" y2="682" stroke="#606060" stroke-width="1.5" stroke-dasharray="5,3"/>
+  <text x="382" y="270" text-anchor="middle" fill="#888" font-size="11">B−</text>
+  <!-- VBUS → TP4056 VIN+ -->
+  <polyline points="200,159 200,148 214,148" fill="none" stroke="#ff4444" stroke-width="2.5"/>
+
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <!--  SLIDE SWITCH inline on TP4056 OUT+ → nRF52840 VCC         -->
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <line x1="454" y1="120" x2="558" y2="120" stroke="#ffcc00" stroke-width="2.5"/>
+  <rect x="558" y="105" width="52" height="30" rx="5" fill="#201808" stroke="#cc9900" stroke-width="1.5"/>
+  <text x="584" y="119" text-anchor="middle" fill="#ffcc44" font-size="9" font-weight="bold">SLIDE</text>
+  <text x="584" y="129" text-anchor="middle" fill="#ffcc44" font-size="9" font-weight="bold">SWITCH</text>
+  <line x1="610" y1="120" x2="860" y2="120" stroke="#ffcc00" stroke-width="2.5"/>
+  <text x="500" y="113" fill="#886600" font-size="8">OUT+ protected rail</text>
+  <!-- 100 µF bulk cap on OUT+ rail -->
+  <circle cx="736" cy="120" r="4" fill="#ffcc00"/>
+  <line x1="732" y1="108" x2="732" y2="132" stroke="#ffcc00" stroke-width="3"/>
+  <line x1="738" y1="108" x2="738" y2="132" stroke="#ffcc00" stroke-width="3"/>
+  <line x1="735" y1="132" x2="735" y2="682" stroke="#606060" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <text x="744" y="114" fill="#ddcc44" font-size="10">100 µF</text>
+
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <!--  BLOCK 3 — MAX17048 Fuel Gauge (JST inline on B+ path)     -->
+  <!--  LOAD JST+ ← TP4056 B+                                     -->
+  <!--  BATT JST+ → LiPo B+                                       -->
+  <!--  IC measures LiPo cell voltage via BATT side               -->
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <rect x="468" y="360" width="220" height="232" rx="8" fill="#08102a" stroke="#4466cc" stroke-width="2"/>
+  <text x="578" y="381" text-anchor="middle" fill="#8899ff" font-size="12" font-weight="bold">MAX17048</text>
+  <text x="578" y="396" text-anchor="middle" fill="#8899ff" font-size="11">Fuel Gauge  (I²C 0x36)</text>
+  <text x="578" y="411" text-anchor="middle" fill="#2a3060" font-size="10">Adafruit STEMMA QT · JST PH2 inline</text>
+
+  <!-- LOAD JST+ left side (← TP4056 B+) -->
+  <rect x="434" y="434" width="34" height="20" rx="3" fill="#1a0a00" stroke="#ff8800" stroke-width="1.5"/>
+  <text x="451" y="447" text-anchor="middle" fill="#ff8800" font-size="8" font-weight="bold">JST</text>
+  <circle cx="468" cy="444" r="3.5" fill="#ff8800"/>
+  <line x1="468" y1="444" x2="434" y2="444" stroke="#ff8800" stroke-width="2.5"/>
+  <text x="474" y="440" fill="#ff8800" font-size="10" font-weight="bold">LOAD JST+</text>
+  <text x="474" y="452" fill="#553300" font-size="9">← TP4056 B+  (charges battery)</text>
+  <!-- LOAD JST− left side (GND) -->
+  <text x="474" y="472" fill="#555" font-size="9">LOAD JST−  (GND)</text>
+  <line x1="468" y1="468" x2="444" y2="468" stroke="#606060" stroke-width="1.5" stroke-dasharray="5,3"/>
+  <line x1="444" y1="468" x2="444" y2="682" stroke="#606060" stroke-width="1.5" stroke-dasharray="4,3"/>
+
+  <!-- BATT JST+ right side (→ LiPo B+) -->
+  <rect x="688" y="434" width="34" height="20" rx="3" fill="#1a0a00" stroke="#ff8800" stroke-width="1.5"/>
+  <text x="705" y="447" text-anchor="middle" fill="#ff8800" font-size="8" font-weight="bold">JST</text>
+  <circle cx="688" cy="444" r="3.5" fill="#ff8800"/>
+  <line x1="688" y1="444" x2="722" y2="444" stroke="#ff8800" stroke-width="2.5"/>
+  <text x="682" y="440" text-anchor="end" fill="#ff8800" font-size="10" font-weight="bold">BATT JST+</text>
+  <text x="682" y="452" text-anchor="end" fill="#553300" font-size="9">→ LiPo B+  (battery sense)</text>
+  <!-- BATT JST− right side (GND) -->
+  <text x="682" y="472" text-anchor="end" fill="#555" font-size="9">BATT JST−  (GND)</text>
+  <line x1="688" y1="468" x2="722" y2="468" stroke="#606060" stroke-width="1.5" stroke-dasharray="5,3"/>
+  <line x1="722" y1="468" x2="722" y2="682" stroke="#606060" stroke-width="1.5" stroke-dasharray="4,3"/>
+
+  <!-- VDD note -->
+  <text x="476" y="494" fill="#aa9900" font-size="9">VDD: tie to LOAD JST+ or 3.3 V</text>
+
+  <!-- I²C SDA/SCL exit from TOP of MAX17048 (routes between TP4056 bottom and slide-switch level) -->
+  <circle cx="548" cy="360" r="3" fill="#44aaff"/>
+  <text x="542" y="359" text-anchor="middle" fill="#88ccff" font-size="9">SDA</text>
+  <polyline points="548,360 548,338 860,338" fill="none" stroke="#44aaff" stroke-width="2.5"/>
+
+  <circle cx="562" cy="360" r="3" fill="#44aaff"/>
+  <text x="574" y="359" text-anchor="middle" fill="#88ccff" font-size="9">SCL</text>
+  <polyline points="562,360 562,324 860,324" fill="none" stroke="#44aaff" stroke-width="2" stroke-dasharray="9,4"/>
+
+  <text x="578" y="580" text-anchor="middle" fill="#2a3060" font-size="9">4.7 kΩ pull-ups SDA + SCL to 3.3 V</text>
+
+  <!-- I²C bus label between TP4056 and nRF52840 -->
+  <rect x="754" y="310" width="20" height="48" rx="3" fill="#08102a" stroke="#334"/>
+  <text x="764" y="328" text-anchor="middle" fill="#4488cc" font-size="9"
+        transform="rotate(-90,764,328)">I²C bus</text>
+
+  <!-- TP4056 B+ (276,330) → down-right to MAX17048 LOAD JST (434,444) -->
+  <polyline points="276,330 276,444 434,444" fill="none" stroke="#ff8800" stroke-width="2.5"/>
+
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <!--  BLOCK 4 — Li-Po Battery                                   -->
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <rect x="730" y="392" width="186" height="144" rx="8" fill="#1a280a" stroke="#77bb33" stroke-width="2"/>
+  <text x="823" y="412" text-anchor="middle" fill="#aaee66" font-size="12" font-weight="bold">Li-Po Battery</text>
+  <text x="823" y="427" text-anchor="middle" fill="#aaee66" font-size="11">WLY394058 · 3.7 V · 1000 mAh</text>
+  <text x="738" y="448" fill="#3a5a20" font-size="10">JST PH 2-pin · DL20040-PHM-2Y</text>
+  <text x="738" y="462" fill="#3a5a20" font-size="10">Heat-shrink · confirmed fits DK3</text>
+  <!-- B+ left pin → MAX17048 BATT JST -->
+  <circle cx="730" cy="488" r="3" fill="#ff8800"/>
+  <line x1="730" y1="488" x2="722" y2="488" stroke="#ff8800" stroke-width="2.5"/>
+  <text x="736" y="492" fill="#ffaa44" font-size="10">B+</text>
+  <!-- MAX17048 BATT JST right (722,444) → LiPo B+ (730,488): jog down -->
+  <polyline points="722,444 726,444 726,488 730,488" fill="none" stroke="#ff8800" stroke-width="2.5"/>
+  <circle cx="726" cy="444" r="3" fill="#ff8800"/>
+  <!-- B− left → GND -->
+  <line x1="730" y1="512" x2="716" y2="512" stroke="#606060" stroke-width="1.5" stroke-dasharray="5,3"/>
+  <line x1="716" y1="512" x2="716" y2="682" stroke="#606060" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <text x="736" y="516" fill="#888" font-size="10">B−</text>
+
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <!--  BLOCK 5 — Pro Micro nRF52840 v2.0                         -->
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <rect x="860" y="62" width="242" height="440" rx="8" fill="#18082a" stroke="#9955ee" stroke-width="2.5"/>
+  <text x="981" y="84" text-anchor="middle" fill="#cc99ff" font-size="13" font-weight="bold">Pro Micro nRF52840 v2.0</text>
+  <text x="981" y="100" text-anchor="middle" fill="#cc99ff" font-size="11">Probots · nice!nano compatible</text>
+  <text x="981" y="115" text-anchor="middle" fill="#3a2060" font-size="10">USB HID keyboard · BLE 5.0</text>
+  <!-- VCC -->
+  <circle cx="860" cy="142" r="3.5" fill="#ffcc00"/>
+  <line x1="860" y1="142" x2="838" y2="142" stroke="#ffcc00" stroke-width="2.5"/>
+  <text x="866" y="146" fill="#ffee66" font-size="11">VCC / RAW</text>
+  <text x="866" y="159" fill="#3a2a00" font-size="9">onboard LDO → 3.3 V internal</text>
+  <!-- OUT+ wire arrives at x=860,y=120 → jog down to VCC -->
+  <line x1="860" y1="120" x2="860" y2="142" stroke="#ffcc00" stroke-width="2.5"/>
+  <circle cx="860" cy="120" r="3" fill="#ffcc00"/>
+  <!-- USB D+ -->
+  <circle cx="860" cy="194" r="3.5" fill="#44ddaa"/>
+  <line x1="860" y1="194" x2="838" y2="194" stroke="#44ddaa" stroke-width="2.5"/>
+  <text x="866" y="198" fill="#44ddaa" font-size="11">USB D+  P0.12</text>
+  <!-- USB D- -->
+  <circle cx="860" cy="218" r="3.5" fill="#44ddaa"/>
+  <line x1="860" y1="218" x2="838" y2="218" stroke="#44ddaa" stroke-width="2.5"/>
+  <text x="866" y="222" fill="#44ddaa" font-size="11">USB D−  P0.11</text>
+  <!-- SDA -->
+  <circle cx="860" cy="346" r="3.5" fill="#44aaff"/>
+  <line x1="860" y1="346" x2="838" y2="346" stroke="#44aaff" stroke-width="2.5"/>
+  <text x="866" y="350" fill="#88ccff" font-size="11">SDA  P0.17</text>
+  <line x1="860" y1="338" x2="860" y2="346" stroke="#44aaff" stroke-width="2.5"/>
+  <circle cx="860" cy="338" r="3" fill="#44aaff"/>
+  <!-- SCL -->
+  <circle cx="860" cy="372" r="3.5" fill="#44aaff"/>
+  <line x1="860" y1="372" x2="838" y2="372" stroke="#44aaff" stroke-width="2.5"/>
+  <text x="866" y="376" fill="#88ccff" font-size="11">SCL  P0.20</text>
+  <line x1="860" y1="324" x2="860" y2="372" stroke="#44aaff" stroke-width="2" stroke-dasharray="9,4"/>
+  <circle cx="860" cy="324" r="3" fill="#44aaff"/>
+  <!-- GND -->
+  <line x1="860" y1="484" x2="838" y2="484" stroke="#606060" stroke-width="2" stroke-dasharray="5,3"/>
+  <line x1="838" y1="484" x2="838" y2="682" stroke="#606060" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <text x="866" y="488" fill="#888" font-size="11">GND</text>
+  <!-- Internal notes -->
+  <text x="870" y="268" fill="#3a2060" font-size="10">I²C shared bus (SDA P0.17 / SCL P0.20):</text>
+  <text x="870" y="282" fill="#3a2060" font-size="10">  MAX17048 0x36 · MCP23017 #0 0x20</text>
+  <text x="870" y="296" fill="#3a2060" font-size="10">  MCP23017 #1 0x21 · SSD1306 0x3C</text>
+  <text x="870" y="312" fill="#3a2060" font-size="10">SPI3 MOSI P0.06 → WS2812B DIN</text>
+  <text x="870" y="408" fill="#3a2060" font-size="10">Lock LEDs on MCP23017 #0:</text>
+  <text x="870" y="422" fill="#3a2060" font-size="10">  GPB2=NumLk GPB3=CapsLk GPB4=ScrlLk</text>
+
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <!--  BLOCK 6 — Adafruit CH334F USB Hub                         -->
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <rect x="18" y="460" width="185" height="172" rx="8" fill="#082010" stroke="#44aa44" stroke-width="2"/>
+  <text x="110" y="480" text-anchor="middle" fill="#88ff88" font-size="12" font-weight="bold">CH334F</text>
+  <text x="110" y="495" text-anchor="middle" fill="#88ff88" font-size="11">USB 2.0 Hub Breakout</text>
+  <text x="110" y="510" text-anchor="middle" fill="#284028" font-size="10">Adafruit · 1 up + 2 downstream</text>
+  <!-- VIN top -->
+  <circle cx="110" cy="460" r="3" fill="#ff4444"/>
+  <line x1="110" y1="460" x2="110" y2="442" stroke="#ff4444" stroke-width="2.5"/>
+  <text x="116" y="454" fill="#ff8888" font-size="10">VIN (VBUS)</text>
+  <!-- UDP / UDM right -->
+  <circle cx="203" cy="536" r="3" fill="#44ddaa"/>
+  <line x1="203" y1="536" x2="224" y2="536" stroke="#44ddaa" stroke-width="2.5"/>
+  <text x="197" y="533" text-anchor="end" fill="#44ddaa" font-size="11">UDP D+</text>
+  <circle cx="203" cy="560" r="3" fill="#44ddaa"/>
+  <line x1="203" y1="560" x2="224" y2="560" stroke="#44ddaa" stroke-width="2.5"/>
+  <text x="197" y="557" text-anchor="end" fill="#44ddaa" font-size="11">UDM D−</text>
+  <line x1="203" y1="588" x2="220" y2="588" stroke="#606060" stroke-width="2" stroke-dasharray="5,3"/>
+  <line x1="220" y1="588" x2="220" y2="682" stroke="#606060" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <text x="197" y="586" text-anchor="end" fill="#888" font-size="10">GND</text>
+  <text x="26" y="612" fill="#284028" font-size="10">↓ DS1/DS2: USB Type-A sockets</text>
+  <text x="26" y="625" fill="#284028" font-size="10">  (2× SmartElex breakouts)</text>
+  <!-- VBUS junction (200,159) → CH334F VIN (110,442) -->
+  <polyline points="200,159 200,442 110,442 110,460" fill="none" stroke="#ff4444" stroke-width="2.5"/>
+  <!-- USB-C D+ → CH334F UDP -->
+  <polyline points="180,183 238,183 238,536 224,536" fill="none" stroke="#44ddaa" stroke-width="2.5"/>
+  <!-- USB-C D- → CH334F UDM -->
+  <polyline points="180,205 240,205 240,560 224,560" fill="none" stroke="#44ddaa" stroke-width="2.5"/>
+  <!-- CH334F DS1 D+/D- → nRF52840 USB D+/D- (dashed across top) -->
+  <polyline points="224,536 256,536 256,52 844,52 844,194 838,194"
+            fill="none" stroke="#44ddaa" stroke-width="2" stroke-dasharray="6,4"/>
+  <polyline points="224,560 258,560 258,50 846,50 846,218 838,218"
+            fill="none" stroke="#44ddaa" stroke-width="2" stroke-dasharray="6,4"/>
+  <rect x="468" y="44" width="132" height="14" rx="3" fill="#1a1a2e"/>
+  <text x="534" y="53" text-anchor="middle" fill="#44aa66" font-size="9">DS1: D+/D− → nRF52840 USB HID</text>
+
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <!--  Power Path Summary Notes                                   -->
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <rect x="18" y="650" width="826" height="124" rx="6" fill="#12121e" stroke="#333" stroke-width="1"/>
+  <text x="430" y="667" text-anchor="middle" fill="#aaa" font-size="11" font-weight="bold">Power Path Summary</text>
+  <text x="26" y="682" fill="#888" font-size="10">USB-C VBUS (5V)  →  [1] TP4056 VIN+ charges LiPo (500 mA; Rprog = 2 kΩ)</text>
+  <text x="26" y="695" fill="#888" font-size="10">                 →  [2] CH334F VIN (USB hub logic + downstream ports)</text>
+  <text x="26" y="708" fill="#888" font-size="10">TP4056 B+ ←→ MAX17048 LOAD JST ←→ [IC measures V_cell] ←→ MAX17048 BATT JST ←→ LiPo B+</text>
+  <text x="26" y="721" fill="#888" font-size="10">MAX17048 reports State-of-Charge (SoC) over I²C at address 0x36</text>
+  <text x="26" y="734" fill="#888" font-size="10">TP4056 OUT+ → SLIDE SW → nRF52840 VCC  (protected LiPo voltage → onboard LDO → 3.3 V)</text>
+  <text x="26" y="747" fill="#555" font-size="9">On battery (USB disconnected): LiPo discharges through MAX17048 pass-through → TP4056 B+/OUT+ → nRF52840</text>
+  <text x="26" y="760" fill="#555" font-size="9">See matrix_wiring.svg for I²C bus detail (MCP23017×2, SSD1306, MAX17048), lock LEDs on MCP, WS2812B wiring</text>
+
+</svg>
