@@ -78,11 +78,20 @@ TP4056 OUT+ ──→ LiPo BAT+
 | Device | Address | Purpose |
 |--------|---------|---------|
 | SSD1306 OLED | 0x3C | Display |
-| MAX17048 | 0x36 | Fuel gauge |
-| MCP23017 #1 | 0x20 | Matrix columns C0–C7 + rows R0–R7 |
-| MCP23017 #2 | 0x21 | Matrix columns C8–C17 |
+| MAX17048 | 0x36 | Fuel gauge + ALRT interrupt |
+| MCP23017 #0 | 0x20 | Matrix columns C0–C9 + lock LEDs |
+| MCP23017 #1 | 0x21 | Matrix columns C10–C17 + rows R0–R7 |
 
 Pull-up resistors: 4.7kΩ on SDA and SCL to 3.3V (check if OLED module already includes them before adding external ones).
+
+### MAX17048 ALRT interrupt
+
+- ALRT pin is open-drain, active-low — assert when SoC falls below threshold
+- Wire ALRT → D0 / P0.08 (nRF52840 gpio0 pin 8)
+- **No external pull-up needed** — Adafruit STEMMA QT board has 10 kΩ to VIN onboard
+- ZMK overlay: `alert-gpios = <&gpio0 8 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>`
+- `alert-low-percent-threshold = <4>` → fires below 4% SoC (CONFIG register ATHD field)
+- Driver writes `ATHD = 32 − 4 = 28` on init; edge-falling GPIO interrupt wakes nRF from sleep
 
 ### Status RGB LED
 - WS2812B single addressable LED
@@ -93,7 +102,7 @@ Pull-up resistors: 4.7kΩ on SDA and SCL to 3.3V (check if OLED module already i
 
 ### Lock LEDs
 - 3× blue LED modules (470Ω onboard) for Num Lock, Caps Lock, Scroll Lock
-- Driven directly from nRF52840 GPIO pins
+- Driven from MCP23017 #0 GPB2/3/4 (GPIO expansion, not nRF52840 direct pins)
 
 ---
 
@@ -103,41 +112,61 @@ Pull-up resistors: 4.7kΩ on SDA and SCL to 3.3V (check if OLED module already i
 **Pin 1:** Red stripe side of ribbon cable  
 **Numbering:** Odd pins top row, even pins bottom row, left to right
 
-### Column pins (18 columns)
+### Column pins (18 columns) — optimized MCP↔IDC assignment
 
-| Column | IDC Pin | Keys |
-|--------|---------|------|
-| C0 | 8 | ESC, `, Tab, 1, Q, A, Z |
-| C1 | 7 | F1, 2, W, S, X, Caps Lock |
-| C2 | 6 | F2, F3, F4, 3, E, D, C |
-| C3 | 9 | F5, Pause, LCtrl, RCtrl |
-| C4 | 1 | F6, 8, I, K, ,, =+, ]} |
-| C5 | 3 | F7, F8, 9, O, L, ., APPS |
-| C6 | 10 | F9, F10, F11, F12, BkSpc, \, Enter |
-| C7 | 2 | Print Screen, Scroll Lock, LAlt, RAlt |
-| C8 | 5 | 4, 5, R, T, F, G, V, B |
-| C9 | 4 | 6, 7, Y, U, H, J, N, M |
-| C10 | 14 | 0, -, P, [{, ", ;, /? |
-| C11 | 15 | Space, Num Lock, Num 7, Num 4, Num 1, Down, Del |
-| C12 | 25 | LShift, RShift |
-| C13 | 24 | L Win |
-| C14 | 13 | Insert, Right, Num 0, Num 2, Num 5, Num 8, Num / |
-| C15 | 26 | Home, End, Up, Left, Num +, Num Enter |
-| C16 | 20 | PgUp, PgDn, Num *, Num 9, Num 6, Num 3, Num ., Num - |
-| C17 | 23 | R Win |
+Pins are assigned so each MCP23017's GPIO pins map to IDC pins in ascending order, eliminating ribbon-cable crossings within each chip's wiring group.
 
-### Row pins (8 rows)
+**MCP23017 #0 (0x20) covers IDC pins 1–10 (cols only):**
 
-| Row | IDC Pin | Keys |
-|-----|---------|------|
-| R0 | 11 | ESC, F4, F6, F11, LAlt, Space, H, G, ", Up, Num 0, Num . |
-| R1 | 12 | Print Screen, F10, 0, 9, 8, 7, F5, 4, 3, 2, 1, PgDn, End |
-| R2 | 16 | PgUp, Home, Delete, Insert, =+, -_, F9, F8, 6, 5, F2, F1, `, LCtrl |
-| R3 | 17 | Num Enter, Num 3, Num 2, Num 1, RShift, RWin, \, ;, L, K, J, F, D, S, A |
-| R4 | 18 | Num 5, Num 6, Num 4, BkSpc, ]}, [{, F7, T, Y, F3, Tab, Caps Lock, LShift, LWin |
-| R5 | 19 | Num 9, Num +, Num 8, Num 7, Pause, Scroll Lock, P, O, I, U, R, E, W, Q |
-| R6 | 21 | Num /, Num Lock, Num *, RCtrl, V, C, X, Z, M, ,, ., Enter |
-| R7 | 22 | Num -, Right, Down, Left, APPS, /?, RAlt, N, B, F12 |
+| IDC Pin | MCP0 GPIO | ZMK Col index | Column | Keys |
+|---------|-----------|---------------|--------|------|
+| 1  | GPA0 (idx 0) | C4  | 4  | F6, 8, I, K, ,, =+, ]} |
+| 2  | GPA1 (idx 1) | C7  | 7  | Print Screen, Scroll Lock, LAlt, RAlt |
+| 3  | GPA2 (idx 2) | C5  | 5  | F7, F8, 9, O, L, ., APPS |
+| 4  | GPA3 (idx 3) | C9  | 9  | 6, 7, Y, U, H, J, N, M |
+| 5  | GPA4 (idx 4) | C8  | 8  | 4, 5, R, T, F, G, V, B |
+| 6  | GPA5 (idx 5) | C2  | 2  | F2, F3, F4, 3, E, D, C |
+| 7  | GPA6 (idx 6) | C1  | 1  | F1, 2, W, S, X, Caps Lock |
+| 8  | GPA7 (idx 7) | C0  | 0  | ESC, `, Tab, 1, Q, A, Z |
+| 9  | GPB0 (idx 8) | C3  | 3  | F5, Pause, LCtrl, RCtrl |
+| 10 | GPB1 (idx 9) | C6  | 6  | F9, F10, F11, F12, BkSpc, \, Enter |
+
+MCP0 GPB2 (idx 10) = Num Lock LED, GPB3 (idx 11) = Caps Lock LED, GPB4 (idx 12) = Scroll Lock LED.
+
+**MCP23017 #1 (0x21) covers IDC pins 11–26 (remaining cols + all rows):**
+
+| IDC Pin | MCP1 GPIO | ZMK assignment | Column/Row | Notes |
+|---------|-----------|----------------|------------|-------|
+| 11 | GPB0 (idx  8) | R0 | row-gpios[0] | ESC, F4, F6, F11, LAlt, Space, H, G, ", Up, Num 0, Num . |
+| 12 | GPB1 (idx  9) | R1 | row-gpios[1] | PrtSc, F10, 0, 9, 8, 7, F5, 4, 3, 2, 1, PgDn, End |
+| 13 | GPA0 (idx  0) | C14 | col-gpios[14] | Insert, Right, Num 0, Num 2, Num 5, Num 8, Num / |
+| 14 | GPA1 (idx  1) | C10 | col-gpios[10] | 0, -, P, [{, ", ;, /? |
+| 15 | GPA2 (idx  2) | C11 | col-gpios[11] | Space, Num Lock, Num 7, Num 4, Num 1, Down, Del |
+| 16 | GPB2 (idx 10) | R2 | row-gpios[2] | PgUp, Home, Delete, Insert, =+, -_, F9, F8, 6, 5, F2, F1, `, LCtrl |
+| 17 | GPB3 (idx 11) | R3 | row-gpios[3] | Num Enter, Num 3, Num 2, Num 1, RShift, RWin, \, ;, L, K, J, F, D, S, A |
+| 18 | GPB4 (idx 12) | R4 | row-gpios[4] | Num 5, Num 6, Num 4, BkSpc, ]}, [{, F7, T, Y, F3, Tab, Caps Lock, LShift, LWin |
+| 19 | GPB5 (idx 13) | R5 | row-gpios[5] | Num 9, Num +, Num 8, Num 7, Pause, Scroll Lock, P, O, I, U, R, E, W, Q |
+| 20 | GPA3 (idx  3) | C16 | col-gpios[16] | PgUp, PgDn, Num *, Num 9, Num 6, Num 3, Num ., Num - |
+| 21 | GPB6 (idx 14) | R6 | row-gpios[6] | Num /, Num Lock, Num *, RCtrl, V, C, X, Z, M, ,, ., Enter |
+| 22 | GPB7 (idx 15) | R7 | row-gpios[7] | Num -, Right, Down, Left, APPS, /?, RAlt, N, B, F12 |
+| 23 | GPA4 (idx  4) | C17 | col-gpios[17] | R Win |
+| 24 | GPA5 (idx  5) | C13 | col-gpios[13] | L Win |
+| 25 | GPA6 (idx  6) | C12 | col-gpios[12] | LShift, RShift |
+| 26 | GPA7 (idx  7) | C15 | col-gpios[15] | Home, End, Up, Left, Num +, Num Enter |
+
+---
+
+## nRF52840 GPIO pin allocation
+
+| nRF Pin | Pro Micro | Function |
+|---------|-----------|----------|
+| P0.06 | D1 | WS2812B DIN (SPI3 MOSI) |
+| P0.08 | D0 | MAX17048 ALRT interrupt (GPIO_ACTIVE_LOW; 10 kΩ pull-up onboard Adafruit board) |
+| P0.17 | D2 | I²C SDA |
+| P0.20 | D3 | I²C SCL |
+| P0.22 | D4 | Boot button (active-low, internal pull-up) |
+| P0.24 | D5 | MCP23017 #0 INTB (open-drain, 4.7 kΩ ext. pull-up) |
+| P1.00 | D6 | MCP23017 #1 INTB (open-drain, 4.7 kΩ ext. pull-up) |
 
 ---
 
@@ -166,56 +195,58 @@ Pull-up resistors: 4.7kΩ on SDA and SCL to 3.3V (check if OLED module already i
         diode-direction = "col2row";
 
         col-gpios
-            = <&mcp23017_0 0 GPIO_ACTIVE_HIGH>   /* C0  - IDC Pin 8  */
-            , <&mcp23017_0 1 GPIO_ACTIVE_HIGH>   /* C1  - IDC Pin 7  */
-            , <&mcp23017_0 2 GPIO_ACTIVE_HIGH>   /* C2  - IDC Pin 6  */
-            , <&mcp23017_0 3 GPIO_ACTIVE_HIGH>   /* C3  - IDC Pin 9  */
-            , <&mcp23017_0 4 GPIO_ACTIVE_HIGH>   /* C4  - IDC Pin 1  */
-            , <&mcp23017_0 5 GPIO_ACTIVE_HIGH>   /* C5  - IDC Pin 3  */
-            , <&mcp23017_0 6 GPIO_ACTIVE_HIGH>   /* C6  - IDC Pin 10 */
-            , <&mcp23017_0 7 GPIO_ACTIVE_HIGH>   /* C7  - IDC Pin 2  */
-            , <&mcp23017_1 0 GPIO_ACTIVE_HIGH>   /* C8  - IDC Pin 5  */
-            , <&mcp23017_1 1 GPIO_ACTIVE_HIGH>   /* C9  - IDC Pin 4  */
-            , <&mcp23017_1 2 GPIO_ACTIVE_HIGH>   /* C10 - IDC Pin 14 */
-            , <&mcp23017_1 3 GPIO_ACTIVE_HIGH>   /* C11 - IDC Pin 15 */
-            , <&mcp23017_1 4 GPIO_ACTIVE_HIGH>   /* C12 - IDC Pin 25 */
-            , <&mcp23017_1 5 GPIO_ACTIVE_HIGH>   /* C13 - IDC Pin 24 */
-            , <&mcp23017_1 6 GPIO_ACTIVE_HIGH>   /* C14 - IDC Pin 13 */
-            , <&mcp23017_1 7 GPIO_ACTIVE_HIGH>   /* C15 - IDC Pin 26 */
-            , <&mcp23017_0 8 GPIO_ACTIVE_HIGH>   /* C16 - IDC Pin 20 */
-            , <&mcp23017_0 9 GPIO_ACTIVE_HIGH>   /* C17 - IDC Pin 23 */
+            = <&mcp23017_20 7 GPIO_ACTIVE_HIGH>   /* C0  - IDC pin  8  MCP0.GPA7 */
+            , <&mcp23017_20 6 GPIO_ACTIVE_HIGH>   /* C1  - IDC pin  7  MCP0.GPA6 */
+            , <&mcp23017_20 5 GPIO_ACTIVE_HIGH>   /* C2  - IDC pin  6  MCP0.GPA5 */
+            , <&mcp23017_20 8 GPIO_ACTIVE_HIGH>   /* C3  - IDC pin  9  MCP0.GPB0 */
+            , <&mcp23017_20 0 GPIO_ACTIVE_HIGH>   /* C4  - IDC pin  1  MCP0.GPA0 */
+            , <&mcp23017_20 2 GPIO_ACTIVE_HIGH>   /* C5  - IDC pin  3  MCP0.GPA2 */
+            , <&mcp23017_20 9 GPIO_ACTIVE_HIGH>   /* C6  - IDC pin 10  MCP0.GPB1 */
+            , <&mcp23017_20 1 GPIO_ACTIVE_HIGH>   /* C7  - IDC pin  2  MCP0.GPA1 */
+            , <&mcp23017_20 4 GPIO_ACTIVE_HIGH>   /* C8  - IDC pin  5  MCP0.GPA4 */
+            , <&mcp23017_20 3 GPIO_ACTIVE_HIGH>   /* C9  - IDC pin  4  MCP0.GPA3 */
+            , <&mcp23017_21 1 GPIO_ACTIVE_HIGH>   /* C10 - IDC pin 14  MCP1.GPA1 */
+            , <&mcp23017_21 2 GPIO_ACTIVE_HIGH>   /* C11 - IDC pin 15  MCP1.GPA2 */
+            , <&mcp23017_21 6 GPIO_ACTIVE_HIGH>   /* C12 - IDC pin 25  MCP1.GPA6 */
+            , <&mcp23017_21 5 GPIO_ACTIVE_HIGH>   /* C13 - IDC pin 24  MCP1.GPA5 */
+            , <&mcp23017_21 0 GPIO_ACTIVE_HIGH>   /* C14 - IDC pin 13  MCP1.GPA0 */
+            , <&mcp23017_21 7 GPIO_ACTIVE_HIGH>   /* C15 - IDC pin 26  MCP1.GPA7 */
+            , <&mcp23017_21 3 GPIO_ACTIVE_HIGH>   /* C16 - IDC pin 20  MCP1.GPA3 */
+            , <&mcp23017_21 4 GPIO_ACTIVE_HIGH>   /* C17 - IDC pin 23  MCP1.GPA4 */
             ;
 
         row-gpios
-            = <&mcp23017_1 8  (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>  /* R0 - IDC Pin 11 */
-            , <&mcp23017_1 9  (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>  /* R1 - IDC Pin 12 */
-            , <&mcp23017_1 10 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>  /* R2 - IDC Pin 16 */
-            , <&mcp23017_1 11 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>  /* R3 - IDC Pin 17 */
-            , <&mcp23017_1 12 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>  /* R4 - IDC Pin 18 */
-            , <&mcp23017_1 13 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>  /* R5 - IDC Pin 19 */
-            , <&mcp23017_1 14 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>  /* R6 - IDC Pin 21 */
-            , <&mcp23017_1 15 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>  /* R7 - IDC Pin 22 */
+            = <&mcp23017_21  8 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>  /* R0 - IDC pin 11 */
+            , <&mcp23017_21  9 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>  /* R1 - IDC pin 12 */
+            , <&mcp23017_21 10 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>  /* R2 - IDC pin 16 */
+            , <&mcp23017_21 11 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>  /* R3 - IDC pin 17 */
+            , <&mcp23017_21 12 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>  /* R4 - IDC pin 18 */
+            , <&mcp23017_21 13 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>  /* R5 - IDC pin 19 */
+            , <&mcp23017_21 14 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>  /* R6 - IDC pin 21 */
+            , <&mcp23017_21 15 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>  /* R7 - IDC pin 22 */
             ;
     };
 };
 
 &i2c0 {
     status = "okay";
-    sda-pin = </* your SDA GPIO */>;
-    scl-pin = </* your SCL GPIO */>;
+    /* SDA → P0.17 (D2), SCL → P0.20 (D3) — defined in board's i2c0_default pinctrl */
 
-    mcp23017_0: mcp23017@20 {
+    mcp23017_20: mcp23017@20 {
         compatible = "microchip,mcp230xx";
         reg = <0x20>;
         gpio-controller;
         #gpio-cells = <2>;
+        int-gpios = <&gpio0 24 GPIO_ACTIVE_LOW>;  /* INTB → D5/P0.24; 4.7kΩ ext. pull-up */
     };
 
-    mcp23017_1: mcp23017@21 {
+    mcp23017_21: mcp23017@21 {
         compatible = "microchip,mcp230xx";
         reg = <0x21>;
         gpio-controller;
         #gpio-cells = <2>;
+        ngpios = <16>;
+        int-gpios = <&gpio1 0 GPIO_ACTIVE_LOW>;   /* INTB → D6/P1.00; 4.7kΩ ext. pull-up */
     };
 
     ssd1306: ssd1306@3c {
@@ -228,11 +259,15 @@ Pull-up resistors: 4.7kΩ on SDA and SCL to 3.3V (check if OLED module already i
         display-offset = <0>;
         multiplex-ratio = <31>;
         prechargep = <0x22>;
+        com-invdir;
     };
 
     max17048: max17048@36 {
-        compatible = "maxim,max17048";
+        compatible = "zmk,maxim-max17048";
         reg = <0x36>;
+        /* ALRT open-drain → D0/P0.08; 10 kΩ pull-up to VIN already on Adafruit board */
+        alert-gpios = <&gpio0 8 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>;
+        alert-low-percent-threshold = <4>;
     };
 };
 ```
@@ -249,6 +284,12 @@ CONFIG_ZMK_WIDGET_OUTPUT_STATUS=y
 CONFIG_ZMK_BLE=y
 CONFIG_BT_DEVICE_NAME="Das Keyboard 3"
 CONFIG_ZMK_USB=y
+CONFIG_I2C=y
+CONFIG_GPIO=y
+CONFIG_GPIO_MCP230XX=y
+CONFIG_GPIO_MCP230XX_INTERRUPT=y
+CONFIG_ZMK_HID_INDICATORS=y
+CONFIG_ZMK_PM_SOFT_OFF=y
 ```
 
 ---
@@ -302,6 +343,9 @@ include:
 | Battery protection | TP4056 module (built-in) | Covers all protection, Schottky diode not needed |
 | Charge current | 500mA (2kΩ Rprog) | Conservative for 1000mAh cell longevity |
 | Matrix direction | col2row | Diode cathode faces switch hole — confirmed by probing |
+| IDC↔MCP wiring | Optimized ascending-pin order | Each MCP's GPIO pins map to IDC pins in ascending order, no ribbon crossings within per-chip group |
+| MAX17048 ALRT | GPIO edge interrupt on P0.08 | Open-drain ALRT → nRF P0.08; 10 kΩ pull-up already on Adafruit board; threshold=4% SoC; wakes nRF from ZMK sleep |
+| Lock LED drive | MCP23017 #0 GPB2-4 | Frees nRF52840 direct GPIO pins; co-located on MCP0 which is already I²C-polled |
 
 ---
 
