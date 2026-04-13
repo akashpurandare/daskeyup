@@ -205,12 +205,14 @@
   <!-- ═══════════════════════════════════════════════════════════ -->
   <!--  Notes / callouts                                           -->
   <!-- ═══════════════════════════════════════════════════════════ -->
-  <rect x="300" y="420" width="340" height="110" rx="8" fill="#1e1e2e" stroke="#666" stroke-width="1.5"/>
+  <rect x="300" y="420" width="370" height="140" rx="8" fill="#1e1e2e" stroke="#666" stroke-width="1.5"/>
   <text x="470" y="440" text-anchor="middle" fill="#ccc" font-size="12" font-weight="bold">Wiring Notes</text>
   <text x="310" y="458" fill="#aaa" font-size="10">• USB 2.0 data lines — keep traces short and matched</text>
   <text x="310" y="473" fill="#aaa" font-size="10">• Add 27 Ω series resistors on D+/D− if signal quality poor</text>
   <text x="310" y="488" fill="#aaa" font-size="10">• CH334F VBUS_OUT limited to 500 mA shared across DS ports</text>
   <text x="310" y="503" fill="#aaa" font-size="10">• CC1/CC2 pull-downs (5.1 kΩ) set Type-C receptacle mode</text>
   <text x="310" y="518" fill="#aaa" font-size="10">• CH334F self-powers from upstream VBUS — no ext regulator</text>
+  <text x="310" y="533" fill="#aaa" font-size="10">• nRF I²C: SSD1306 0x3C (OLED, enabled) · MAX17048 0x36 · MCP23017 ×2 — 4.7kΩ PU on SDA+SCL</text>
+  <text x="310" y="548" fill="#aaa" font-size="10">• INT lines: MCP0 INTB → P0.24/D5 · MCP1 INTB → P1.00/D6 (each open-drain, nRF internal pull-up)</text>
 
 </svg>
