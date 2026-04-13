@@ -1,0 +1,4 @@
+*.zip
+*.uf2
+*bootloader*
+.DS_Store
