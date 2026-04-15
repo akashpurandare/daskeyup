@@ -9,7 +9,7 @@ Replacing the original controller on a Das Keyboard 3.0 Ultimate (Cherry MX Blue
 
 **PCB identification:** CSI-104-DAS Mother PCB Ver 4.0, 2008-06-20  
 **Layout:** Full 104-key (ANSI, K45 ISO position unpopulated)  
-**Matrix type:** `col2row` (diode cathode faces switch hole)  
+**Matrix type:** `row2col` (diode anode at switch; cathode to column — columns pulled down 10 kΩ to GND, rows driven active-high)  
 **Diode type:** Through-hole, one per switch position
 
 ---
@@ -192,7 +192,7 @@ MCP0 GPB2 (idx 10) = Num Lock LED, GPB3 (idx 11) = Caps Lock LED, GPB4 (idx 12) 
 
     kscan0: kscan {
         compatible = "zmk,kscan-gpio-matrix";
-        diode-direction = "col2row";
+        diode-direction = "row2col";  /* row2col: rows driven high, columns sensed low via ext. 10 kΩ pull-down */
 
         col-gpios
             = <&mcp23017_20 7 GPIO_ACTIVE_HIGH>   /* C0  - IDC pin  8  MCP0.GPA7 */
@@ -215,15 +215,16 @@ MCP0 GPB2 (idx 10) = Num Lock LED, GPB3 (idx 11) = Caps Lock LED, GPB4 (idx 12) 
             , <&mcp23017_21 4 GPIO_ACTIVE_HIGH>   /* C17 - IDC pin 23  MCP1.GPA4 */
             ;
 
+        /* row2col: rows are active-high driven outputs; col inputs use ext. 10 kΩ pull-down to GND (MCP23017 has no internal pull-down) */
         row-gpios
-            = <&mcp23017_21  8 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>  /* R0 - IDC pin 11 */
-            , <&mcp23017_21  9 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>  /* R1 - IDC pin 12 */
-            , <&mcp23017_21 10 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>  /* R2 - IDC pin 16 */
-            , <&mcp23017_21 11 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>  /* R3 - IDC pin 17 */
-            , <&mcp23017_21 12 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>  /* R4 - IDC pin 18 */
-            , <&mcp23017_21 13 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>  /* R5 - IDC pin 19 */
-            , <&mcp23017_21 14 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>  /* R6 - IDC pin 21 */
-            , <&mcp23017_21 15 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>  /* R7 - IDC pin 22 */
+            = <&mcp23017_21  8 GPIO_ACTIVE_HIGH>  /* R0 - IDC pin 11  — driven output */
+            , <&mcp23017_21  9 GPIO_ACTIVE_HIGH>  /* R1 - IDC pin 12  — driven output */
+            , <&mcp23017_21 10 GPIO_ACTIVE_HIGH>  /* R2 - IDC pin 16  — driven output */
+            , <&mcp23017_21 11 GPIO_ACTIVE_HIGH>  /* R3 - IDC pin 17  — driven output */
+            , <&mcp23017_21 12 GPIO_ACTIVE_HIGH>  /* R4 - IDC pin 18  — driven output */
+            , <&mcp23017_21 13 GPIO_ACTIVE_HIGH>  /* R5 - IDC pin 19  — driven output */
+            , <&mcp23017_21 14 GPIO_ACTIVE_HIGH>  /* R6 - IDC pin 21  — driven output */
+            , <&mcp23017_21 15 GPIO_ACTIVE_HIGH>  /* R7 - IDC pin 22  — driven output */
             ;
     };
 };
@@ -342,7 +343,7 @@ include:
 | Build environment | GitHub Actions | No local toolchain needed |
 | Battery protection | TP4056 module (built-in) | Covers all protection, Schottky diode not needed |
 | Charge current | 500mA (2kΩ Rprog) | Conservative for 1000mAh cell longevity |
-| Matrix direction | col2row | Diode cathode faces switch hole — confirmed by probing |
+| Matrix direction | row2col | Diode anode at switch; cathode to column — re-confirmed by testing; columns have external 10 kΩ pull-down to GND, rows driven active-high |
 | IDC↔MCP wiring | Optimized ascending-pin order | Each MCP's GPIO pins map to IDC pins in ascending order, no ribbon crossings within per-chip group |
 | MAX17048 ALRT | GPIO edge interrupt on P0.08 | Open-drain ALRT → nRF P0.08; 10 kΩ pull-up already on Adafruit board; threshold=4% SoC; wakes nRF from ZMK sleep |
 | Lock LED drive | MCP23017 #0 GPB2-4 | Frees nRF52840 direct GPIO pins; co-located on MCP0 which is already I²C-polled |

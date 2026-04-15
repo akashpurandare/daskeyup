@@ -34,9 +34,9 @@
   <line x1="1070" y1="897" x2="1102" y2="897" stroke="#44aaff" stroke-width="2"/>
   <text x="1108" y="901" fill="#ccc" font-size="10">I²C bus (SDA / SCL)</text>
   <line x1="1070" y1="912" x2="1102" y2="912" stroke="#44dd88" stroke-width="2"/>
-  <text x="1108" y="916" fill="#ccc" font-size="10">Column GPIO (col-gpios)</text>
+  <text x="1108" y="916" fill="#ccc" font-size="10">Column GPIO (col-gpios, 10 kΩ pull-dn)</text>
   <line x1="1070" y1="927" x2="1102" y2="927" stroke="#ffcc00" stroke-width="2"/>
-  <text x="1108" y="931" fill="#ccc" font-size="10">Row GPIO (row-gpios, 10 kΩ pull-dn)</text>
+  <text x="1108" y="931" fill="#ccc" font-size="10">Row GPIO (row-gpios, active-high output)</text>
   <line x1="1070" y1="942" x2="1102" y2="942" stroke="#ff8844" stroke-width="2"/>
   <text x="1108" y="946" fill="#ccc" font-size="10">LED / RGB signal</text>
   <line x1="1070" y1="957" x2="1102" y2="957" stroke="#555" stroke-width="1.5" stroke-dasharray="5,3"/>
@@ -505,7 +505,7 @@
   <circle cx="700" cy="510" r="5" fill="#ffcc00" stroke="#664400" stroke-width="1"/>
   <text x="710" y="514" fill="#ffcc00" font-size="10">11</text>
   <text x="726" y="514" fill="#ffcc00" font-size="10">R0  ← MCP1.GPB0</text>
-  <text x="726" y="526" fill="#553300" font-size="8">10 kΩ pull-down to GND</text>
+  <text x="726" y="526" fill="#886600" font-size="8">active-high driven output</text>
 
   <!-- Pin 13 — C14 — col (MCP1 GPA0) -->
   <circle cx="700" cy="540" r="5" fill="#44dd88" stroke="#225533" stroke-width="1"/>
@@ -521,19 +521,19 @@
   <circle cx="700" cy="600" r="5" fill="#ffcc00" stroke="#664400" stroke-width="1"/>
   <text x="710" y="604" fill="#ffcc00" font-size="10">17</text>
   <text x="726" y="604" fill="#ffcc00" font-size="10">R3  ← MCP1.GPB3</text>
-  <text x="726" y="616" fill="#553300" font-size="8">10 kΩ pull-down to GND</text>
+  <text x="726" y="616" fill="#886600" font-size="8">active-high driven output</text>
 
   <!-- Pin 19 — R5 — row (MCP1 GPB5) -->
   <circle cx="700" cy="630" r="5" fill="#ffcc00" stroke="#664400" stroke-width="1"/>
   <text x="710" y="634" fill="#ffcc00" font-size="10">19</text>
   <text x="726" y="634" fill="#ffcc00" font-size="10">R5  ← MCP1.GPB5</text>
-  <text x="726" y="646" fill="#553300" font-size="8">10 kΩ pull-down to GND</text>
+  <text x="726" y="646" fill="#886600" font-size="8">active-high driven output</text>
 
   <!-- Pin 21 — R6 — row (MCP1 GPB6) -->
   <circle cx="700" cy="660" r="5" fill="#ffcc00" stroke="#664400" stroke-width="1"/>
   <text x="710" y="664" fill="#ffcc00" font-size="10">21</text>
   <text x="726" y="664" fill="#ffcc00" font-size="10">R6  ← MCP1.GPB6</text>
-  <text x="726" y="676" fill="#553300" font-size="8">10 kΩ pull-down to GND</text>
+  <text x="726" y="676" fill="#886600" font-size="8">active-high driven output</text>
 
   <!-- Pin 23 — C17 — col (MCP1 GPA4) -->
   <circle cx="700" cy="690" r="5" fill="#44dd88" stroke="#225533" stroke-width="1"/>
@@ -575,7 +575,7 @@
   <circle cx="855" cy="510" r="5" fill="#ffcc00" stroke="#664400" stroke-width="1"/>
   <text x="865" y="514" fill="#ffcc00" font-size="10">12</text>
   <text x="881" y="514" fill="#ffcc00" font-size="10">R1  ← MCP1.GPB1</text>
-  <text x="881" y="526" fill="#553300" font-size="8">10 kΩ pull-down to GND</text>
+  <text x="881" y="526" fill="#886600" font-size="8">active-high driven output</text>
 
   <!-- Pin 14 — C10 — col (MCP1 GPA1) -->
   <circle cx="855" cy="540" r="5" fill="#44dd88" stroke="#225533" stroke-width="1"/>
@@ -586,13 +586,13 @@
   <circle cx="855" cy="570" r="5" fill="#ffcc00" stroke="#664400" stroke-width="1"/>
   <text x="865" y="574" fill="#ffcc00" font-size="10">16</text>
   <text x="881" y="574" fill="#ffcc00" font-size="10">R2  ← MCP1.GPB2</text>
-  <text x="881" y="586" fill="#553300" font-size="8">10 kΩ pull-down to GND</text>
+  <text x="881" y="586" fill="#886600" font-size="8">active-high driven output</text>
 
   <!-- Pin 18 — R4 — row (MCP1 GPB4) -->
   <circle cx="855" cy="600" r="5" fill="#ffcc00" stroke="#664400" stroke-width="1"/>
   <text x="865" y="604" fill="#ffcc00" font-size="10">18</text>
   <text x="881" y="604" fill="#ffcc00" font-size="10">R4  ← MCP1.GPB4</text>
-  <text x="881" y="616" fill="#553300" font-size="8">10 kΩ pull-down to GND</text>
+  <text x="881" y="616" fill="#886600" font-size="8">active-high driven output</text>
 
   <!-- Pin 20 — C16 — col (MCP1 GPA3) -->
   <circle cx="855" cy="630" r="5" fill="#44dd88" stroke="#225533" stroke-width="1"/>
@@ -603,7 +603,7 @@
   <circle cx="855" cy="660" r="5" fill="#ffcc00" stroke="#664400" stroke-width="1"/>
   <text x="865" y="664" fill="#ffcc00" font-size="10">22</text>
   <text x="881" y="664" fill="#ffcc00" font-size="10">R7  ← MCP1.GPB7</text>
-  <text x="881" y="676" fill="#553300" font-size="8">10 kΩ pull-down to GND</text>
+  <text x="881" y="676" fill="#886600" font-size="8">active-high driven output</text>
 
   <!-- Pin 24 — C13 — col (MCP1 GPA5) -->
   <circle cx="855" cy="690" r="5" fill="#44dd88" stroke="#225533" stroke-width="1"/>
@@ -655,11 +655,11 @@
 
   <!-- COL bus bar -->
   <line x1="148" y1="1060" x2="670" y2="1060" stroke="#44dd88" stroke-width="3"/>
-  <text x="408" y="1072" text-anchor="middle" fill="#226633" font-size="9">COL bus (C0–C17)  →  IDC pins 1,2,3,5,6,7,8,9,10,13,14,15,20,23,24,25,26  (MCP0+MCP1 GPA/GPB0-1)</text>
+  <text x="408" y="1072" text-anchor="middle" fill="#226633" font-size="9">COL bus (C0–C17)  →  IDC pins 1,2,3,5,6,7,8,9,10,13,14,15,20,23,24,25,26  (MCP0+MCP1 GPA/GPB0-1, 10 kΩ pull-down each, sensed input)</text>
 
   <!-- ROW bus bar -->
   <line x1="148" y1="1090" x2="670" y2="1090" stroke="#ffcc00" stroke-width="3"/>
-  <text x="408" y="1102" text-anchor="middle" fill="#664400" font-size="9">ROW bus (R0–R7)  →  IDC pins 11,12,16,17,18,19,21,22  (MCP1 GPB0–GPB7, 10 kΩ pull-down each)</text>
+  <text x="408" y="1102" text-anchor="middle" fill="#664400" font-size="9">ROW bus (R0–R7)  →  IDC pins 11,12,16,17,18,19,21,22  (MCP1 GPB0–GPB7, active-high driven output)</text>
 
   <!-- Stubs from MCP0 right pins down to col bus at y=800 -->
   <!-- MCP0 GPA rows at y=349..481; GPB at y=467,481 -->
