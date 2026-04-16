@@ -101,21 +101,23 @@
   <line x1="280" y1="415" x2="256" y2="415" stroke="#44aaff" stroke-width="2.5"/>
   <text x="252" y="419" text-anchor="end" fill="#44aaff" font-size="9">SCL</text>
 
-  <!-- Row 8: 022 = P0.22 = D4 — now free (lock LEDs moved to MCP23017 #0) -->
-  <text x="340" y="462" text-anchor="end" fill="#555" font-size="10">022 P0.22</text>
-  <line x1="280" y1="459" x2="256" y2="459" stroke="#555" stroke-width="1.5" stroke-dasharray="4,3"/>
-  <text x="252" y="463" text-anchor="end" fill="#444" font-size="9">(free)</text>
+  <!-- Row 8: 022 = P0.22 = D4 — boot button (active-low, internal pull-up; wire momentary switch to GND) -->
+  <text x="340" y="462" text-anchor="end" fill="#aaaaff" font-size="10" font-weight="bold">022 P0.22</text>
+  <line x1="280" y1="459" x2="256" y2="459" stroke="#aaaaff" stroke-width="2"/>
+  <text x="252" y="463" text-anchor="end" fill="#aaaaff" font-size="9">boot btn</text>
+  <text x="252" y="474" text-anchor="end" fill="#666688" font-size="8">(active-low, pull-up)</text>
 
-  <!-- Row 9: 024 = P0.24 = D5 — MCP23017 #0 dedicated INT line (open-drain, 4.7kΩ ext. pull-up to 3.3V) -->
-  <text x="340" y="506" text-anchor="end" fill="#dd44ff" font-size="10" font-weight="bold">024 P0.24</text>
-  <line x1="280" y1="503" x2="220" y2="503" stroke="#dd44ff" stroke-width="2"/>
-  <text x="216" y="496" text-anchor="end" fill="#dd44ff" font-size="9">MCP0 INT</text>
-  <text x="216" y="514" text-anchor="end" fill="#aa33cc" font-size="8">4.7kΩ↗ ext.</text>
+  <!-- Row 9: 024 = P0.24 = D5 — reserved for MCP0 INTB (temporarily disconnected; will connect when switching to interrupt-based scanning) -->
+  <text x="340" y="506" text-anchor="end" fill="#8833aa" font-size="10">024 P0.24</text>
+  <line x1="280" y1="503" x2="256" y2="503" stroke="#8833aa" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <text x="252" y="503" text-anchor="end" fill="#8833aa" font-size="9">MCP0 INTB</text>
+  <text x="252" y="514" text-anchor="end" fill="#552277" font-size="8">(temp. disc.)</text>
 
-  <!-- Row 10: 100 = P1.00 = D6 — MCP23017 #1 dedicated INT line (open-drain, 4.7kΩ ext. pull-up to 3.3V) -->
-  <text x="340" y="550" text-anchor="end" fill="#dd44ff" font-size="10" font-weight="bold">100 P1.00</text>
-  <polyline points="280,547 200,547 200,969 104,969" fill="none" stroke="#dd44ff" stroke-width="2"/>
-  <text x="196" y="551" text-anchor="end" fill="#dd44ff" font-size="9">MCP1 INT</text>
+  <!-- Row 10: 100 = P1.00 = D6 — reserved for MCP1 INTB (temporarily disconnected; will connect when switching to interrupt-based scanning) -->
+  <text x="340" y="550" text-anchor="end" fill="#8833aa" font-size="10">100 P1.00</text>
+  <polyline points="280,547 200,547 200,969 104,969" fill="none" stroke="#8833aa" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <text x="196" y="551" text-anchor="end" fill="#8833aa" font-size="9">MCP1 INTB</text>
+  <text x="196" y="562" text-anchor="end" fill="#552277" font-size="8">(temp. disc.)</text>
 
   <!-- Row 11: 011 = P0.11 = D7 -->
   <text x="340" y="594" text-anchor="end" fill="#555" font-size="10">011 P0.11</text>
@@ -286,11 +288,13 @@
   <text x="98" y="524" text-anchor="end" fill="#ff8844" font-size="9">GPB4 ScrlLk</text>
   <line x1="104" y1="521" x2="145" y2="521" stroke="#ff8844" stroke-width="1.5"/>
   <text x="98" y="536" text-anchor="end" fill="#333" font-size="9">GPB5–7 n/c</text>
-  <!-- INT output — IOCON.MIRROR=1 IOCON.ODR=1; INTB routes to P0.24/D5 (gpio0:24), nRF int. pull-up -->
-  <text x="22" y="554" fill="#8822aa" font-size="9">IOCON.MIRROR=1</text>
-  <text x="22" y="566" fill="#8822aa" font-size="9">IOCON.ODR=1</text>
-  <text x="98" y="582" text-anchor="end" fill="#dd44ff" font-size="9">INTB (ODR)</text>
-  <line x1="104" y1="579" x2="220" y2="579" stroke="#dd44ff" stroke-width="2"/>
+  <!-- INT output — IOCON.MIRROR=1 IOCON.ODR=1 configured but INTB wire temporarily disconnected.
+       Will connect to P0.24 when switching from polling to interrupt-based scanning.
+       MCP0 has only output pins (cols + LEDs) so its interrupt will fire only for LED state changes
+       if GPB2-4 are ever reconfigured — currently unused as interrupt source. -->
+  <text x="22" y="554" fill="#552277" font-size="9">IOCON MIRROR+ODR</text>
+  <text x="98" y="582" text-anchor="end" fill="#8833aa" font-size="9">INTB (temp. disc.)</text>
+  <line x1="104" y1="579" x2="128" y2="579" stroke="#8833aa" stroke-width="1" stroke-dasharray="4,3"/>
   <!-- Route MCP0 GPB2/3/4 down to lock LED boxes at y~1160 -->
   <line x1="135" y1="497" x2="135" y2="1192" stroke="#ff8844" stroke-width="1.5"/>
   <line x1="135" y1="1192" x2="86" y2="1192" stroke="#ff8844" stroke-width="1.5"/>
@@ -428,10 +432,10 @@
   <line x1="104" y1="933" x2="128" y2="933" stroke="#ffcc00" stroke-width="2.5"/>
   <!-- GPB7 = R7 → IDC 22 -->
   <text x="98" y="950" text-anchor="end" fill="#ffcc00" font-size="9">GPB7 R7</text>
-  <line x1="104" y1="947" x2="128" y2="947" stroke="#ffcc00" stroke-width="2.5"/>  <!-- INT output — IOCON.MIRROR=1 IOCON.ODR=1; INTB routes to P1.00/D6 (gpio1:0), 4.7kΩ ext. pull-up to 3.3V -->
-  <text x="22" y="964" fill="#8822aa" font-size="9">IOCON.MIRROR=1</text>
-  <text x="22" y="976" fill="#8822aa" font-size="9">IOCON.ODR=1</text>
-  <text x="98" y="972" text-anchor="end" fill="#dd44ff" font-size="9">INTB (ODR)</text>
+  <line x1="104" y1="947" x2="128" y2="947" stroke="#ffcc00" stroke-width="2.5"/>  <!-- INT output — IOCON.MIRROR=1 IOCON.ODR=1; INTB temporarily disconnected; reserved for P1.00 when switching to interrupt-based scanning -->
+  <text x="22" y="964" fill="#552277" font-size="9">IOCON MIRROR+ODR</text>
+  <text x="22" y="976" fill="#552277" font-size="9">(INT temp. disc.)</text>
+  <text x="98" y="972" text-anchor="end" fill="#8833aa" font-size="9">INTB (temp. disc.)</text>
   <circle cx="104" cy="969" r="3.5" fill="#dd44ff"/>
   <!-- ═══════════════════════════════════════════════════════════════════ -->
   <!--   IDC 26-pin connector  (2×13 right-angle, pin 1 = red stripe)   -->
@@ -836,20 +840,16 @@
   <text x="156" y="1268" text-anchor="middle" fill="#444" font-size="7">(active-high  ·  MCP23017 GPIO sources current through 470 Ω)</text>
 
   <!-- ═══════════════════════════════════════════════════════════════════ -->
-  <!-- ═══ INT routing (one dedicated line per MCP, external 4.7kΩ pull-ups to 3.3V) ═══ -->
-  <!-- MCP0 INT: P0.24 exits nRF at (280,503), goes left to (220,503),
-       then vertical DOWN to (220,579) where MCP0 INTB wire arrives. -->
-  <line x1="220" y1="503" x2="220" y2="579" stroke="#dd44ff" stroke-width="2"/>
-  <!-- Junction: P0.24 horizontal stub meets vertical at (220,503) -->
-  <circle cx="220" cy="503" r="3.5" fill="#dd44ff"/>
-  <!-- Junction: MCP0 INTB stub meets vertical at (220,579) -->
-  <circle cx="220" cy="579" r="3.5" fill="#dd44ff"/>
-  <!-- MCP1 INT: P1.00 polyline routes (280,547)→(200,547)→(200,969)→(104,969) -->
-  <!-- wire drawn as part of P1.00 row entry above; add junction circle here -->
-  <circle cx="200" cy="969" r="3.5" fill="#dd44ff"/>
+  <!-- ═══ INT routing — both MCP INTB pins temporarily disconnected ═══════ -->
+  <!-- Both MCP0 (P0.24) and MCP1 (P1.00) INTB wires are not yet soldered.  -->
+  <!-- Currently running CONFIG_ZMK_KSCAN_MATRIX_POLLING=y (polling mode).  -->
+  <!-- Will connect 4.7kΩ ext. pull-ups and solder INTB wires when switching -->
+  <!-- to interrupt-driven scanning after polling is validated.              -->
+  <!-- Wire to MCP1 is drawn dashed above (P1.00 polyline) to show intent.  -->
+  <circle cx="200" cy="969" r="3.5" fill="#8833aa"/>
   <!-- INT annotations -->
-  <text x="223" y="491" fill="#aa33cc" font-size="8" font-style="italic">4.7kΩ→3.3V ext. PU</text>
-  <text x="223" y="518" fill="#8822aa" font-size="8">MCP0 INT</text>
+  <text x="203" y="956" fill="#552277" font-size="8" font-style="italic">future: 4.7kΩ→3.3V ext. PU</text>
+  <text x="203" y="967" fill="#8833aa" font-size="8">MCP1 INTB → P1.00 (temp. disc.)</text>
   <!-- ═══════════════════════════════════════════════════════════════════ -->
   <!--  MAX17048 ALRT signal: P0.08/D0 → open-drain pulled to 3.3V      -->
   <!--  Wire exits nRF right side at (510,239) then goes to MAX17048 box -->

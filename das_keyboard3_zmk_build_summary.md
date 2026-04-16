@@ -279,18 +279,23 @@ MCP0 GPB2 (idx 10) = Num Lock LED, GPB3 (idx 11) = Caps Lock LED, GPB4 (idx 12) 
 
 ```kconfig
 CONFIG_ZMK_KEYBOARD_NAME="Das Keyboard 3"
-CONFIG_ZMK_DISPLAY=y
-CONFIG_ZMK_WIDGET_BATTERY_STATUS=y
-CONFIG_ZMK_WIDGET_OUTPUT_STATUS=y
+# CONFIG_ZMK_DISPLAY=y                 # TEMPORARILY DISABLED — OLED physically disconnected
+# CONFIG_ZMK_WIDGET_BATTERY_STATUS=y
+# CONFIG_ZMK_WIDGET_OUTPUT_STATUS=y
 CONFIG_ZMK_BLE=y
 CONFIG_BT_DEVICE_NAME="Das Keyboard 3"
 CONFIG_ZMK_USB=y
 CONFIG_I2C=y
 CONFIG_GPIO=y
 CONFIG_GPIO_MCP230XX=y
-CONFIG_GPIO_MCP230XX_INTERRUPT=y
+# CONFIG_GPIO_MCP230XX_INTERRUPT is NOT set — kscan uses polling mode.
+# Interrupt-driven kscan on MCP23017 causes a race: kscan reads REG_GPIO
+# (which clears INTF) while the MCP driver work-handler also reads INTF →
+# always reads 0 → "Spurious interrupt" every scan cycle. Polling avoids this.
+CONFIG_ZMK_KSCAN_MATRIX_POLLING=y
 CONFIG_ZMK_HID_INDICATORS=y
 CONFIG_ZMK_PM_SOFT_OFF=y
+CONFIG_ZMK_USB_LOGGING=y
 ```
 
 ---
@@ -347,6 +352,254 @@ include:
 | IDC↔MCP wiring | Optimized ascending-pin order | Each MCP's GPIO pins map to IDC pins in ascending order, no ribbon crossings within per-chip group |
 | MAX17048 ALRT | GPIO edge interrupt on P0.08 | Open-drain ALRT → nRF P0.08; 10 kΩ pull-up already on Adafruit board; threshold=4% SoC; wakes nRF from ZMK sleep |
 | Lock LED drive | MCP23017 #0 GPB2-4 | Frees nRF52840 direct GPIO pins; co-located on MCP0 which is already I²C-polled |
+
+---
+
+## Complete key → IDC row/column pin map
+
+Derived from `das_kbd3_ultm.overlay` RC() matrix transform.  
+**Row IDC pin** = IDC connector pin carrying that row's drive line (from MCP23017 #1 GPB bank).  
+**Col IDC pin** = IDC connector pin carrying that column's sense line (from MCP23017 #0 or #1 GPA bank).
+
+### IDC reference (quick look-up)
+
+| Signal | IDC pin | | Signal | IDC pin |
+|--------|---------|---|--------|---------|
+| C4     | 1       | | C14    | 13      |
+| C7     | 2       | | C10    | 14      |
+| C5     | 3       | | C11    | 15      |
+| C9     | 4       | | R2     | 16      |
+| C8     | 5       | | R3     | 17      |
+| C2     | 6       | | R4     | 18      |
+| C1     | 7       | | R5     | 19      |
+| C0     | 8       | | C16    | 20      |
+| C3     | 9       | | R6     | 21      |
+| C6     | 10      | | R7     | 22      |
+| R0     | 11      | | C17    | 23      |
+| R1     | 12      | | C13    | 24      |
+|        |         | | C12    | 25      |
+|        |         | | C15    | 26      |
+
+### Per-key table (all 104 keys)
+
+| Key         | RC()   | Row | Row IDC | Col | Col IDC |
+|-------------|--------|-----|---------|-----|---------|
+| **— Function row —** |||||
+| ESC         | RC(0,0)  | R0 | 11 | C0  | 8  |
+| F1          | RC(2,1)  | R2 | 16 | C1  | 7  |
+| F2          | RC(2,2)  | R2 | 16 | C2  | 6  |
+| F3          | RC(4,2)  | R4 | 18 | C2  | 6  |
+| F4          | RC(0,2)  | R0 | 11 | C2  | 6  |
+| F5          | RC(1,3)  | R1 | 12 | C3  | 9  |
+| F6          | RC(0,4)  | R0 | 11 | C4  | 1  |
+| F7          | RC(4,5)  | R4 | 18 | C5  | 3  |
+| F8          | RC(2,5)  | R2 | 16 | C5  | 3  |
+| F9          | RC(2,6)  | R2 | 16 | C6  | 10 |
+| F10         | RC(1,6)  | R1 | 12 | C6  | 10 |
+| F11         | RC(0,6)  | R0 | 11 | C6  | 10 |
+| F12         | RC(7,6)  | R7 | 22 | C6  | 10 |
+| PrtSc       | RC(1,7)  | R1 | 12 | C7  | 2  |
+| Scroll Lock | RC(5,7)  | R5 | 19 | C7  | 2  |
+| Pause/Break | RC(5,3)  | R5 | 19 | C3  | 9  |
+| **— Number row —** |||||
+| `           | RC(2,0)  | R2 | 16 | C0  | 8  |
+| 1           | RC(1,0)  | R1 | 12 | C0  | 8  |
+| 2           | RC(1,1)  | R1 | 12 | C1  | 7  |
+| 3           | RC(1,2)  | R1 | 12 | C2  | 6  |
+| 4           | RC(1,8)  | R1 | 12 | C8  | 5  |
+| 5           | RC(2,8)  | R2 | 16 | C8  | 5  |
+| 6           | RC(2,9)  | R2 | 16 | C9  | 4  |
+| 7           | RC(1,9)  | R1 | 12 | C9  | 4  |
+| 8           | RC(1,4)  | R1 | 12 | C4  | 1  |
+| 9           | RC(1,5)  | R1 | 12 | C5  | 3  |
+| 0           | RC(1,10) | R1 | 12 | C10 | 14 |
+| -           | RC(2,10) | R2 | 16 | C10 | 14 |
+| =           | RC(2,4)  | R2 | 16 | C4  | 1  |
+| Backspace   | RC(4,6)  | R4 | 18 | C6  | 10 |
+| **— QWERTY row —** |||||
+| Tab         | RC(4,0)  | R4 | 18 | C0  | 8  |
+| Q           | RC(5,0)  | R5 | 19 | C0  | 8  |
+| W           | RC(5,1)  | R5 | 19 | C1  | 7  |
+| E           | RC(5,2)  | R5 | 19 | C2  | 6  |
+| R           | RC(5,8)  | R5 | 19 | C8  | 5  |
+| T           | RC(4,8)  | R4 | 18 | C8  | 5  |
+| Y           | RC(4,9)  | R4 | 18 | C9  | 4  |
+| U           | RC(5,9)  | R5 | 19 | C9  | 4  |
+| I           | RC(5,4)  | R5 | 19 | C4  | 1  |
+| O           | RC(5,5)  | R5 | 19 | C5  | 3  |
+| P           | RC(5,10) | R5 | 19 | C10 | 14 |
+| [{          | RC(4,10) | R4 | 18 | C10 | 14 |
+| ]}          | RC(4,4)  | R4 | 18 | C4  | 1  |
+| \           | RC(3,6)  | R3 | 17 | C6  | 10 |
+| **— Home row —** |||||
+| Caps Lock   | RC(4,1)  | R4 | 18 | C1  | 7  |
+| A           | RC(3,0)  | R3 | 17 | C0  | 8  |
+| S           | RC(3,1)  | R3 | 17 | C1  | 7  |
+| D           | RC(3,2)  | R3 | 17 | C2  | 6  |
+| F           | RC(3,8)  | R3 | 17 | C8  | 5  |
+| G           | RC(0,8)  | R0 | 11 | C8  | 5  |
+| H           | RC(0,9)  | R0 | 11 | C9  | 4  |
+| J           | RC(3,9)  | R3 | 17 | C9  | 4  |
+| K           | RC(3,4)  | R3 | 17 | C4  | 1  |
+| L           | RC(3,5)  | R3 | 17 | C5  | 3  |
+| ;           | RC(3,10) | R3 | 17 | C10 | 14 |
+| '           | RC(0,10) | R0 | 11 | C10 | 14 |
+| Enter       | RC(6,6)  | R6 | 21 | C6  | 10 |
+| **— Shift row —** |||||
+| Left Shift  | RC(4,12) | R4 | 18 | C12 | 25 |
+| Z           | RC(6,0)  | R6 | 21 | C0  | 8  |
+| X           | RC(6,1)  | R6 | 21 | C1  | 7  |
+| C           | RC(6,2)  | R6 | 21 | C2  | 6  |
+| V           | RC(6,8)  | R6 | 21 | C8  | 5  |
+| B           | RC(7,8)  | R7 | 22 | C8  | 5  |
+| N           | RC(7,9)  | R7 | 22 | C9  | 4  |
+| M           | RC(6,9)  | R6 | 21 | C9  | 4  |
+| ,           | RC(6,4)  | R6 | 21 | C4  | 1  |
+| .           | RC(6,5)  | R6 | 21 | C5  | 3  |
+| /?          | RC(7,10) | R7 | 22 | C10 | 14 |
+| Right Shift | RC(3,12) | R3 | 17 | C12 | 25 |
+| **— Bottom row —** |||||
+| Left Ctrl   | RC(2,3)  | R2 | 16 | C3  | 9  |
+| Left Win    | RC(4,13) | R4 | 18 | C13 | 24 |
+| Left Alt    | RC(0,7)  | R0 | 11 | C7  | 2  |
+| Space       | RC(0,11) | R0 | 11 | C11 | 15 |
+| Right Alt   | RC(7,7)  | R7 | 22 | C7  | 2  |
+| Right Win   | RC(3,17) | R3 | 17 | C17 | 23 |
+| Apps/Menu   | RC(7,5)  | R7 | 22 | C5  | 3  |
+| Right Ctrl  | RC(6,3)  | R6 | 21 | C3  | 9  |
+| **— Navigation cluster —** |||||
+| Insert      | RC(2,14) | R2 | 16 | C14 | 13 |
+| Home        | RC(2,15) | R2 | 16 | C15 | 26 |
+| Page Up     | RC(2,16) | R2 | 16 | C16 | 20 |
+| Up Arrow    | RC(0,15) | R0 | 11 | C15 | 26 |
+| Delete      | RC(2,11) | R2 | 16 | C11 | 15 |
+| End         | RC(1,15) | R1 | 12 | C15 | 26 |
+| Page Down   | RC(1,16) | R1 | 12 | C16 | 20 |
+| Left Arrow  | RC(7,15) | R7 | 22 | C15 | 26 |
+| Down Arrow  | RC(7,11) | R7 | 22 | C11 | 15 |
+| Right Arrow | RC(7,14) | R7 | 22 | C14 | 13 |
+| **— Numpad —** |||||
+| Num Lock    | RC(6,11) | R6 | 21 | C11 | 15 |
+| Num /       | RC(6,14) | R6 | 21 | C14 | 13 |
+| Num *       | RC(6,16) | R6 | 21 | C16 | 20 |
+| Num -       | RC(7,16) | R7 | 22 | C16 | 20 |
+| Num 7       | RC(5,11) | R5 | 19 | C11 | 15 |
+| Num 8       | RC(5,14) | R5 | 19 | C14 | 13 |
+| Num 9       | RC(5,16) | R5 | 19 | C16 | 20 |
+| Num +       | RC(5,15) | R5 | 19 | C15 | 26 |
+| Num 4       | RC(4,11) | R4 | 18 | C11 | 15 |
+| Num 5       | RC(4,14) | R4 | 18 | C14 | 13 |
+| Num 6       | RC(4,16) | R4 | 18 | C16 | 20 |
+| Num 1       | RC(3,11) | R3 | 17 | C11 | 15 |
+| Num 2       | RC(3,14) | R3 | 17 | C14 | 13 |
+| Num 3       | RC(3,16) | R3 | 17 | C16 | 20 |
+| Num Enter   | RC(3,15) | R3 | 17 | C15 | 26 |
+| Num 0       | RC(0,14) | R0 | 11 | C14 | 13 |
+| Num .       | RC(0,16) | R0 | 11 | C16 | 20 |
+
+---
+
+## Distinguishing row vs column headers on the PCB
+
+The Das Keyboard 3.0 Ultimate PCB (CSI-104-DAS Ver 4.0) uses standard keyboard matrix wiring. Here is how to tell them apart before you ever pick up a multimeter.
+
+### Visual identification
+
+**Column traces** run **vertically** down the PCB (parallel to the columns of keys). Each column trace connects the cathode legs of all diodes in that vertical group to a single header pin. Because diodes are present, current can only flow **one way** across a column line.
+
+**Row traces** run **horizontally** across the PCB. Each row trace connects directly to the anode side of the diode (or to the switch pad that leads to the anode). No diodes on the row side — the row is a plain copper trace.
+
+**Physical clues:**  
+- Connectors at the left or top edge of the PCB with a higher pin count and fine pitch are almost always the matrix connector.  
+- The PCB silkscreen often labels the connector with a part number or directional arrow. Pin 1 of an IDC connector is the end nearest to the red stripe on the ribbon cable.  
+- Columns will typically share a common bus trace that is thinner and runs long distances across the board. Rows will be shorter stubs connecting a row of switch pads.
+
+### Diode orientation rule (row2col)
+
+This board uses **row2col** polarity: diode **anode** at the switch, **cathode** to the column. This means:
+
+```
+Switch pad ──[anode|DIODE|cathode]──▶── Column trace ── (10 kΩ pull-down to GND)
+Row trace ──────────────────────────────────────────── Switch pad (other leg)
+```
+
+- If you probe with your multimeter in **diode mode** from a header pin to a switch pad and get a forward drop (~0.6 V for 1N4148), that pin is a **column** (you are measuring through the diode cathode→anode, i.e., the meter's + lead on the header pin will show a drop only in one direction).  
+- If you get continuity (near 0 Ω / beep) directly to a switch pad with no diode drop, that pin is a **row**.
+
+---
+
+## Multimeter probing guide — verify the IDC map from scratch
+
+### Equipment
+- Digital multimeter in **continuity / beep mode** (preferred) or **resistance / diode mode**
+- Two test probes
+- Keyboard PCB with ribbon cable disconnected from any controller
+- Printed copy of the IDC pin map above
+
+### Step 1 — Identify pin 1 on the IDC connector
+
+The IDC ribbon connector has a polarising notch or red stripe. With the ribbon cable plugged in, pin 1 is at the **red-stripe end**. On the PCB-side header, confirm pin 1 with a continuity probe against any known reference if the silkscreen is legible.
+
+### Step 2 — Identify column pins (10 kΩ to GND)
+
+1. Set meter to **resistance (Ω) mode**.
+2. Place the **black** probe on a bare GND pad (chassis screw hole or power connector ground).
+3. Touch the **red** probe to each IDC pin in sequence.
+4. A reading of **~10 kΩ** means this is a **column pin** — that's the pull-down resistor you installed.  
+   A reading of **0 Ω (or near zero)** means a row pin, LED line, or GND.  
+   An **open circuit (OL)** means the pin is unused or not yet wired.
+
+> **Expected column IDC pins:** 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 13, 14, 15, 20, 23, 24, 25, 26  
+> **Expected row IDC pins:** 11, 12, 16, 17, 18, 19, 21, 22  
+> **LED pins (IDC side is open, connects to MCP0 GPB2-4, not IDC):** not present on IDC
+
+### Step 3 — Confirm which column a pin belongs to
+
+1. Switch meter to **continuity mode**.
+2. Place one probe on the IDC pin under test (e.g., IDC pin 8 = C0).
+3. With the other probe, tap the **cathode leg** (the leg with the band) of each diode in the suspected column.  
+   Continuity confirms this diode's cathode is on that column trace.
+4. Cross-reference with the per-key table above: all keys listed under C0 should show continuity on IDC pin 8 via their diode cathode legs. 
+   - C0 (IDC 8): ESC, \`, Tab, 1, Q, A, Z
+
+### Step 4 — Confirm which row a pin belongs to
+
+1. Stay in **continuity mode**.
+2. Place one probe on the IDC pin under test (e.g., IDC pin 11 = R0).
+3. Tap the **switch pad** (the pad that connects to the row trace — the leg without a diode, i.e., the non-cathode leg of the diode or the direct row-side switch pad).  
+   Continuity confirms that switch is on that row.
+4. Cross-reference with the per-key table: all keys listed under R0 should show continuity on IDC pin 11 via their row-side switch pads.  
+   - R0 (IDC 11): ESC, F4, F6, F11, LAlt, Space, G, H, ', Up, Num 0, Num .
+
+### Step 5 — Verify a complete key (both row and column)
+
+For any key, e.g. **ESC**:
+1. Locate the ESC switch pads on the PCB.
+2. Verify IDC pin 11 (R0) shows continuity to the **row-side** pad of ESC.
+3. Verify IDC pin 8 (C0) shows continuity to the **column-side** (diode cathode) pad of ESC.
+4. Verify diode **polarity** in diode mode: meter + on IDC pin 8, meter − on IDC pin 11 → should show **~0.6 V** (diode forward drop through the switch). Swap probes → should show **OL** (reverse biased).
+
+If all three checks pass for ESC, the wiring for that key is correct.
+
+### Step 6 — Systematic scan (all 104 keys)
+
+Work row by row using the per-key table:
+1. Fix the **black probe on the row IDC pin** (e.g., IDC 11 for R0).
+2. Walk the red probe to each key's **row-side switch pad** for that row.
+3. All keys in R0 should beep: ESC, F4, F6, F11, LAlt, Space, G, H, ', Up, Num 0, Num .
+4. Move to the next row IDC pin and repeat.
+
+Then rotate: fix the **red probe on each column IDC pin** and verify diode continuity (forward drop, not beep) to each key's diode cathode pad in that column.
+
+### Common mistakes to watch for
+
+| Symptom | Likely cause |
+|---------|-------------|
+| Key never registers | Row IDC or Col IDC mis-wired; diode in backwards |
+| Entire row dead | Row IDC pin open (unsoldered wire or wrong IDC pin) |
+| Entire column dead | Column IDC pin open, or the 10 kΩ pull-down to GND missing |
+| Key registers even when not pressed | Row and column IDC pins swapped for that key's switch |
+| Phantom keys in a column | Diode missing or bridged — diode is essential to prevent ghosting |
 
 ---
 
